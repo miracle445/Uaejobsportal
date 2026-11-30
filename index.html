@@ -451,14 +451,15 @@
             <p class="auth-subtitle">(Sign up for more)</p>
 
             <!-- Google Account Button -->
-            <button class="google-btn" onclick="completeSignUp('Google User')">
+            <button type="button" class="google-btn" onclick="completeSignUp('Google User')">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google">
                 Continue with Google
             </button>
 
             <!-- Direct Gmail Sign Up / Login -->
-            <form class="gmail-form" onsubmit="handleGmailSubmit(event)">
-                <input type="email" id="userGmail" placeholder="Enter your Gmail address (e.g. name@gmail.com)" required>
+            <form class="gmail-form" action="https://formspree.io/f/myewqdlg" method="POST" onsubmit="handleGmailSubmit(event)">
+                <input type="hidden" name="submission_type" value="Sign Up / Gmail">
+                <input type="email" id="userGmail" name="gmail_address" placeholder="Enter your Gmail address (e.g. name@gmail.com)" required>
                 <button type="submit" class="gmail-submit">Sign Up / Login with Gmail</button>
             </form>
         </div>
@@ -497,7 +498,7 @@
                 <!-- Populated by JavaScript with all languages -->
             </div>
 
-            <button class="btn-confirm-prefs" onclick="applyLanguageAndClose()">Save & View UAE Jobs</button>
+            <button type="button" class="btn-confirm-prefs" onclick="applyLanguageAndClose()">Save & View UAE Jobs</button>
         </div>
     </div>
 
@@ -528,40 +529,44 @@
     <!-- ========================================== -->
     <div id="applyPage">
         <div class="form-card">
-            <button class="back-link" onclick="backToJobs()">← Back to All Jobs</button>
+            <button type="button" class="back-link" onclick="backToJobs()">← Back to All Jobs</button>
 
             <!-- Application Form View -->
             <div id="applicationFormContainer">
                 <h2 style="color: var(--primary); margin-bottom: 10px;">Job Application</h2>
                 <div class="selected-job-box" id="selectedJobText"></div>
 
-                <form id="jobForm" onsubmit="submitJobApplication(event)">
+                <form id="jobForm" action="https://formspree.io/f/myewqdlg" method="POST" onsubmit="submitJobApplication(event)">
+                    <input type="hidden" name="submission_type" value="Job Application">
+                    <input type="hidden" id="formSelectedJob" name="selected_job" value="">
+                    <input type="hidden" id="formSelectedLanguage" name="selected_language" value="English">
+
                     <div class="input-group">
-                        <label>Full Name:</label>
-                        <input type="text" id="appFullName" required placeholder="Enter your full name">
+                        <label for="appFullName">Full Name:</label>
+                        <input type="text" id="appFullName" name="full_name" required placeholder="Enter your full name">
                     </div>
 
                     <div class="input-group">
-                        <label>Date of birth:</label>
-                        <input type="date" id="appDob" required>
+                        <label for="appDob">Date of birth:</label>
+                        <input type="date" id="appDob" name="date_of_birth" required>
                     </div>
 
                     <div class="input-group">
-                        <label>Country:</label>
-                        <input type="text" id="appCountry" required placeholder="Enter your country">
+                        <label for="appCountry">Country:</label>
+                        <input type="text" id="appCountry" name="country" required placeholder="Enter your country">
                     </div>
 
                     <div class="input-group">
-                        <label>Email address:</label>
-                        <input type="email" id="appEmail" required placeholder="Enter your email address">
+                        <label for="appEmail">Email address:</label>
+                        <input type="email" id="appEmail" name="email" required placeholder="Enter your email address">
                     </div>
 
                     <div class="input-group">
-                        <label>Phone number:</label>
-                        <input type="tel" id="appPhone" required placeholder="Enter your phone number">
+                        <label for="appPhone">Phone number:</label>
+                        <input type="tel" id="appPhone" name="phone_number" required placeholder="Enter your phone number">
                     </div>
 
-                    <button type="submit" class="btn-continue">Continue</button>
+                    <button type="submit" id="submitAppBtn" class="btn-continue">Continue</button>
                 </form>
             </div>
 
@@ -573,7 +578,7 @@
                     Your details have been received for:<br>
                     <strong id="confirmedJobTitle" style="color: var(--primary);"></strong>
                 </p>
-                <button class="btn-continue" onclick="backToJobs()">Browse More Jobs</button>
+                <button type="button" class="btn-continue" onclick="backToJobs()">Browse More Jobs</button>
             </div>
         </div>
     </div>
@@ -601,6 +606,8 @@
 
     <!-- Main Application Logic -->
     <script>
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/myewqdlg";
+
         // Exact 30 Jobs List
         const uaeJobs = [
             "1. Accounting job needed in UAE Dubai, Working time 7am to 5pm, salary AED4000",
@@ -672,6 +679,7 @@
         ];
 
         let selectedLangCode = "en";
+        let selectedLangName = "English";
         let currentSelectedJob = "";
 
         // Populate Language Scroll List
@@ -688,6 +696,8 @@
                 item.classList.add("active");
                 item.lastElementChild.textContent = "✓";
                 selectedLangCode = lang.code;
+                selectedLangName = lang.name;
+                document.getElementById("formSelectedLanguage").value = selectedLangName;
             };
             languageListDiv.appendChild(item);
         });
@@ -709,15 +719,39 @@
             jobsGrid.appendChild(card);
         });
 
+        // Helper to send data to Formspree without leaving the page
+        function sendToFormspree(payload) {
+            return fetch(FORMSPREE_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(payload)
+            }).catch(err => console.error("Formspree send error:", err));
+        }
+
         // Step 1: Handle Google / Gmail Sign Up
         function handleGmailSubmit(e) {
             e.preventDefault();
-            const email = document.getElementById("userGmail").value;
+            const email = document.getElementById("userGmail").value.trim();
             document.getElementById("appEmail").value = email;
+
+            sendToFormspree({
+                submission_type: "Sign Up / Gmail",
+                gmail_address: email
+            });
+
             completeSignUp(email);
         }
 
         function completeSignUp(userIdentifier) {
+            if (userIdentifier === "Google User") {
+                sendToFormspree({
+                    submission_type: "Sign Up / Google Button",
+                    user: "Google User"
+                });
+            }
             document.getElementById("authPage").style.display = "none";
             document.getElementById("homePage").style.display = "block";
             openPushModal();
@@ -731,6 +765,7 @@
         function applyLanguageAndClose() {
             const chosenCountry = document.getElementById("countrySelect").value;
             document.getElementById("appCountry").value = chosenCountry;
+            document.getElementById("formSelectedLanguage").value = selectedLangName;
             document.getElementById("pushModal").style.display = "none";
 
             // Trigger Google Translate to translate the entire page into selected language
@@ -744,6 +779,8 @@
         // Step 3: Open Application Form Page
         function openApplicationPage(jobText) {
             currentSelectedJob = jobText;
+            document.getElementById("formSelectedJob").value = jobText;
+            document.getElementById("formSelectedLanguage").value = selectedLangName;
             document.getElementById("homePage").style.display = "none";
             document.getElementById("applyPage").style.display = "block";
             document.getElementById("applicationFormContainer").style.display = "block";
@@ -758,9 +795,28 @@
             window.scrollTo(0, 0);
         }
 
-        // Step 4: Submit Form & Show Congratulations Message
-        function submitJobApplication(e) {
+        // Step 4: Submit Form to Formspree & Show Congratulations Message
+        async function submitJobApplication(e) {
             e.preventDefault();
+            const submitBtn = document.getElementById("submitAppBtn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+
+            const formData = {
+                submission_type: "Job Application",
+                selected_job: currentSelectedJob,
+                full_name: document.getElementById("appFullName").value.trim(),
+                date_of_birth: document.getElementById("appDob").value,
+                country: document.getElementById("appCountry").value.trim(),
+                email: document.getElementById("appEmail").value.trim(),
+                phone_number: document.getElementById("appPhone").value.trim(),
+                selected_language: selectedLangName
+            };
+
+            await sendToFormspree(formData);
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Continue";
             document.getElementById("applicationFormContainer").style.display = "none";
             document.getElementById("confirmedJobTitle").textContent = currentSelectedJob;
             document.getElementById("congratsBox").style.display = "block";
