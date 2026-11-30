@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAE Jobs Portal 🇦🇪</title>
+    <style>
+        :root {
+            --primary: #0a2540;
+            --gold: #d4af37;
+            --gold-hover: #b89528;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --green: #16a34a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hide default Google Translate top banner for clean UI */
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+
+        /* --- PAGE 1: SIGN UP / LANDING GATE --- */
+        #authPage {
+            flex: 1;
+            background: linear-gradient(rgba(10, 37, 64, 0.88), rgba(10, 37, 64, 0.94)),
+                        url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .auth-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .auth-box h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .auth-subtitle {
+            color: var(--gold);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .google-btn {
+            background: #ffffff;
+            color: #3c4043;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .google-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .gmail-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.2rem;
+        }
+
+        .gmail-form input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .gmail-submit {
+            background: var(--gold);
+            color: var(--primary);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* --- PUSH NOTIFICATION MODAL (COUNTRY & LANGUAGE) --- */
+        #pushModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .push-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .push-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .push-card label {
+            display: block;
+            font-weight: 600;
+            margin: 12px 0 6px;
+            font-size: 0.95rem;
+        }
+
+        .push-card select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+        }
+
+        /* Scrollable Language Box */
+        .lang-scroll-box {
+            max-height: 180px;
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        .lang-option {
+            padding: 10px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lang-option:hover, .lang-option.active {
+            background-color: #eff6ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-confirm-prefs {
+            width: 100%;
+            margin-top: 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- HOME PAGE (JOBS GRID) --- */
+        #homePage {
+            display: none;
+            flex: 1;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h2 span {
+            color: var(--gold);
+        }
+
+        .lang-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .jobs-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 15px;
+        }
+
+        .page-banner {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* 2-Column Square Grid */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .job-square {
+            background: var(--card-bg);
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.5rem;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .job-square:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .job-number {
+            background: var(--primary);
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+
+        .job-desc {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.45;
+            margin: auto 0;
+        }
+
+        .job-cta {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
+        }
+
+        /* --- PAGE 3: APPLICATION FORM & CONGRATULATIONS PAGE --- */
+        #applyPage {
+            display: none;
+            max-width: 600px;
+            margin: 2.5rem auto;
+            padding: 0 15px;
+            width: 100%;
+        }
+
+        .form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .back-link {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .selected-job-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--gold);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-continue {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .btn-continue:hover {
+            background: #163b61;
+        }
+
+        /* Success Screen */
+        #congratsBox {
+            display: none;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .congrats-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .congrats-title {
+            color: var(--green);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* --- FOOTER WITH WHATSAPP LINK --- */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            margin-top: 8px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .whatsapp-link:hover {
+            background: #1ebe5d;
+        }
+
+        /* Mobile Adjustments: Keep 2 columns side-by-side as requested */
+        @media (max-width: 600px) {
+            .jobs-grid {
+                gap: 10px;
+            }
+            .job-square {
+                padding: 0.9rem;
+                aspect-ratio: auto;
+                min-height: 190px;
+            }
+            .job-desc {
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden Google Translate Element for All World Languages -->
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: FIRST PAGE (SIGN UP / LOGIN GATE)  -->
+    <!-- ========================================== -->
+    <section id="authPage">
+        <div class="auth-box">
+            <h1>Available jobs in UAE for you today, 🇦🇪</h1>
+            <p class="auth-subtitle">(Sign up for more)</p>
+
+            <!-- Google Account Button -->
+            <button class="google-btn" onclick="completeSignUp('Google User')">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google">
+                Continue with Google
+            </button>
+
+            <!-- Direct Gmail Sign Up / Login -->
+            <form class="gmail-form" onsubmit="handleGmailSubmit(event)">
+                <input type="email" id="userGmail" placeholder="Enter your Gmail address (e.g. name@gmail.com)" required>
+                <button type="submit" class="gmail-submit">Sign Up / Login with Gmail</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PUSH NOTIFICATION: COUNTRY & LANGUAGE      -->
+    <!-- ========================================== -->
+    <div id="pushModal">
+        <div class="push-card">
+            <div class="push-header">
+                <span style="font-size: 1.5rem;">🔔</span>
+                <h3>Welcome! Customize Your Experience</h3>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--muted);">Please select your country and preferred language to continue.</p>
+
+            <label for="countrySelect">Select Your Country:</label>
+            <select id="countrySelect">
+                <option value="Nigeria">Nigeria</option>
+                <option value="India">India</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="Philippines">Philippines</option>
+                <option value="Bangladesh">Bangladesh</option>
+                <option value="Nepal">Nepal</option>
+                <option value="Kenya">Kenya</option>
+                <option value="Uganda">Uganda</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Egypt">Egypt</option>
+                <option value="Sri Lanka">Sri Lanka</option>
+                <option value="United Arab Emirates">United Arab Emirates</option>
+                <option value="Other">Other Country</option>
+            </select>
+
+            <label>Select Your Language (Scrollable):</label>
+            <div class="lang-scroll-box" id="languageList">
+                <!-- Populated by JavaScript with all languages -->
+            </div>
+
+            <button class="btn-confirm-prefs" onclick="applyLanguageAndClose()">Save & View UAE Jobs</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: HOME PAGE (30 JOBS IN 2-COL GRID)  -->
+    <!-- ========================================== -->
+    <div id="homePage">
+        <header>
+            <h2>UAE <span>Jobs Portal</span> 🇦🇪</h2>
+            <div class="lang-badge" onclick="openPushModal()">🌐 Change Language / Country</div>
+        </header>
+
+        <div class="jobs-container">
+            <div class="page-banner">
+                <h1>Available Jobs in UAE Today 🇦🇪</h1>
+                <p style="color: var(--muted);">Tap on any job square below to apply immediately</p>
+            </div>
+
+            <!-- 2-Column Square Grid -->
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- 30 Jobs injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: APPLICATION FORM & CONGRATULATIONS -->
+    <!-- ========================================== -->
+    <div id="applyPage">
+        <div class="form-card">
+            <button class="back-link" onclick="backToJobs()">← Back to All Jobs</button>
+
+            <!-- Application Form View -->
+            <div id="applicationFormContainer">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">Job Application</h2>
+                <div class="selected-job-box" id="selectedJobText"></div>
+
+                <form id="jobForm" onsubmit="submitJobApplication(event)">
+                    <div class="input-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="appFullName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Date of birth:</label>
+                        <input type="date" id="appDob" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Country:</label>
+                        <input type="text" id="appCountry" required placeholder="Enter your country">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email address:</label>
+                        <input type="email" id="appEmail" required placeholder="Enter your email address">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Phone number:</label>
+                        <input type="tel" id="appPhone" required placeholder="Enter your phone number">
+                    </div>
+
+                    <button type="submit" class="btn-continue">Continue</button>
+                </form>
+            </div>
+
+            <!-- Congratulations View -->
+            <div id="congratsBox">
+                <div class="congrats-icon">🎉🇦🇪</div>
+                <div class="congrats-title">Congratulations you just got a job in the UAE</div>
+                <p style="color: var(--muted); margin-bottom: 1.5rem;">
+                    Your details have been received for:<br>
+                    <strong id="confirmedJobTitle" style="color: var(--primary);"></strong>
+                </p>
+                <button class="btn-continue" onclick="backToJobs()">Browse More Jobs</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FOOTER WITH WHATSAPP LINK                  -->
+    <!-- ========================================== -->
+    <footer>
+        <p>For more contact, click the WhatsApp link below:</p>
+        <a href="https://wa.me/2348120839502" target="_blank" class="whatsapp-link">
+            💬 WhatsApp: wa.me/2348120839502
+        </a>
+    </footer>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- Main Application Logic -->
+    <script>
+        // Exact 30 Jobs List
+        const uaeJobs = [
+            "1. Accounting job needed in UAE Dubai, Working time 7am to 5pm, salary AED4000",
+            "2. Manual job available in UAE Abu Dhabi, no skill required, free training, salary AED1900",
+            "3. Professional welder needed in a construction site, salary AED3500",
+            "4. Cleaner needed in Dubai Marina, Working time 8am to 6pm, salary AED1500 + accommodation",
+            "5. Sales girl needed in Sharjah Mall, Working time 10am to 8pm, salary AED2500 + commission",
+            "6. Security guard needed in Abu Dhabi villa, 12 hours duty, salary AED2200 + accommodation",
+            "7. Driver needed in Dubai, UAE license required, salary AED3000 + overtime",
+            "8. Waiter / Waitress needed in Dubai Restaurant, Working time 9am to 6pm, salary AED2000 + tips",
+            "9. Electrician needed in Jebel Ali industrial area, salary AED2800 + accommodation",
+            "10. House maid needed in Abu Dhabi family, live-in, salary AED1800 + food and accommodation",
+            "11. Cashier needed in Dubai Supermarket, Working time 8am to 4pm and 4pm to 12am shift, salary AED2300",
+            "12. Plumber needed in Sharjah maintenance company, salary AED2700 + overtime",
+            "13. Office boy needed in Dubai Business Bay, Working time 8am to 5pm, salary AED1800",
+            "14. Heavy truck driver needed in Abu Dhabi, UAE license No.4, salary AED4000 + accommodation",
+            "15. Tailor needed in Dubai Al Satwa, gents tailoring experience, salary AED2500",
+            "16. Chef / Cook needed in Abu Dhabi restaurant, Indian food experience, salary AED3500 + accommodation",
+            "17. AC Technician needed in Dubai, 2 years experience, salary AED3000",
+            "18. Receptionist needed in Sharjah clinic, female, good English, salary AED3000, 9am to 6pm",
+            "19. Mason needed in Dubai construction site, salary AED1900 + accommodation + overtime",
+            "20. Shuttering carpenter needed in Abu Dhabi Mussafah, salary AED2100 + free accommodation",
+            "21. Graphic designer needed in Dubai Al Quoz, Photoshop and Illustrator, salary AED4000",
+            "22. Delivery rider needed in Dubai, bike license, salary AED2500 + commission AED7 per delivery",
+            "23. Steel fixer needed in UAE Al Ain, salary AED2000 + accommodation",
+            "24. Barista needed in Dubai coffee shop, experience required, salary AED2200 + tips",
+            "25. Secretary needed in Abu Dhabi office, computer knowledge, salary AED3500, 8am to 5pm",
+            "26. Painter needed in Sharjah building maintenance, salary AED2000 + accommodation",
+            "27. Packing helper needed in Dubai JAFZA warehouse, no experience needed, salary AED1700 + overtime",
+            "28. PRO / Document controller needed in Dubai, UAE driving license, salary AED5000",
+            "29. Female cleaner for salon in Dubai, salary AED1800 + commission",
+            "30. General laborer needed in Abu Dhabi construction, free visa and accommodation, salary AED1500"
+        ];
+
+        // Comprehensive List of Languages (Scrollable)
+        const languages = [
+            { code: "en", name: "English" },
+            { code: "ar", name: "Arabic (العربية)" },
+            { code: "hi", name: "Hindi (हिन्दी)" },
+            { code: "ur", name: "Urdu (اردو)" },
+            { code: "tl", name: "Filipino / Tagalog" },
+            { code: "bn", name: "Bengali (বাংলা)" },
+            { code: "ne", name: "Nepali (नेपाली)" },
+            { code: "fr", name: "French (Français)" },
+            { code: "es", name: "Spanish (Español)" },
+            { code: "pt", name: "Portuguese (Português)" },
+            { code: "sw", name: "Swahili (Kiswahili)" },
+            { code: "yo", name: "Yoruba" },
+            { code: "ig", name: "Igbo" },
+            { code: "ha", name: "Hausa" },
+            { code: "am", name: "Amharic (አማርኛ)" },
+            { code: "ta", name: "Tamil (தமிழ்)" },
+            { code: "te", name: "Telugu (తెలుగు)" },
+            { code: "ml", name: "Malayalam (മലയാളം)" },
+            { code: "pa", name: "Punjabi (ਪੰਜਾਬੀ)" },
+            { code: "si", name: "Sinhala (සිංහල)" },
+            { code: "ru", name: "Russian (Русский)" },
+            { code: "zh-CN", name: "Chinese Simplified (简体中文)" },
+            { code: "ja", name: "Japanese (日本語)" },
+            { code: "ko", name: "Korean (한국어)" },
+            { code: "de", name: "German (Deutsch)" },
+            { code: "it", name: "Italian (Italiano)" },
+            { code: "tr", name: "Turkish (Türkçe)" },
+            { code: "fa", name: "Persian (فارسی)" },
+            { code: "id", name: "Indonesian (Bahasa Indonesia)" },
+            { code: "ms", name: "Malay (Bahasa Melayu)" },
+            { code: "vi", name: "Vietnamese (Tiếng Việt)" },
+            { code: "th", name: "Thai (ไทย)" }
+        ];
+
+        let selectedLangCode = "en";
+        let currentSelectedJob = "";
+
+        // Populate Language Scroll List
+        const languageListDiv = document.getElementById("languageList");
+        languages.forEach(lang => {
+            const item = document.createElement("div");
+            item.className = "lang-option" + (lang.code === "en" ? " active" : "");
+            item.innerHTML = `<span>${lang.name}</span><span>${lang.code === "en" ? "✓" : ""}</span>`;
+            item.onclick = () => {
+                document.querySelectorAll(".lang-option").forEach(el => {
+                    el.classList.remove("active");
+                    el.lastElementChild.textContent = "";
+                });
+                item.classList.add("active");
+                item.lastElementChild.textContent = "✓";
+                selectedLangCode = lang.code;
+            };
+            languageListDiv.appendChild(item);
+        });
+
+        // Populate 30 Jobs into 2-Column Square Grid
+        const jobsGrid = document.getElementById("jobsGrid");
+        uaeJobs.forEach((jobText, index) => {
+            const card = document.createElement("div");
+            card.className = "job-square";
+            card.innerHTML = `
+                <span class="job-number">Job #${index + 1}</span>
+                <p class="job-desc">${jobText}</p>
+                <div class="job-cta">
+                    <span>Apply Now</span>
+                    <span>→</span>
+                </div>
+            `;
+            card.onclick = () => openApplicationPage(jobText);
+            jobsGrid.appendChild(card);
+        });
+
+        // Step 1: Handle Google / Gmail Sign Up
+        function handleGmailSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById("userGmail").value;
+            document.getElementById("appEmail").value = email;
+            completeSignUp(email);
+        }
+
+        function completeSignUp(userIdentifier) {
+            document.getElementById("authPage").style.display = "none";
+            document.getElementById("homePage").style.display = "block";
+            openPushModal();
+        }
+
+        // Step 2: Push Notification for Country & Language
+        function openPushModal() {
+            document.getElementById("pushModal").style.display = "flex";
+        }
+
+        function applyLanguageAndClose() {
+            const chosenCountry = document.getElementById("countrySelect").value;
+            document.getElementById("appCountry").value = chosenCountry;
+            document.getElementById("pushModal").style.display = "none";
+
+            // Trigger Google Translate to translate the entire page into selected language
+            const gtCombo = document.querySelector(".goog-te-combo");
+            if (gtCombo) {
+                gtCombo.value = selectedLangCode;
+                gtCombo.dispatchEvent(new Event("change"));
+            }
+        }
+
+        // Step 3: Open Application Form Page
+        function openApplicationPage(jobText) {
+            currentSelectedJob = jobText;
+            document.getElementById("homePage").style.display = "none";
+            document.getElementById("applyPage").style.display = "block";
+            document.getElementById("applicationFormContainer").style.display = "block";
+            document.getElementById("congratsBox").style.display = "none";
+            document.getElementById("selectedJobText").textContent = jobText;
+            window.scrollTo(0, 0);
+        }
+
+        function backToJobs() {
+            document.getElementById("applyPage").style.display = "none";
+            document.getElementById("homePage").style.display = "block";
+            window.scrollTo(0, 0);
+        }
+
+        // Step 4: Submit Form & Show Congratulations Message
+        function submitJobApplication(e) {
+            e.preventDefault();
+            document.getElementById("applicationFormContainer").style.display = "none";
+            document.getElementById("confirmedJobTitle").textContent = currentSelectedJob;
+            document.getElementById("congratsBox").style.display = "block";
+        }
+    </script>
+</body>
+</html>
