@@ -14,6 +14,7 @@
             --text: #1e293b;
             --muted: #64748b;
             --green: #16a34a;
+            --danger: #dc2626;
         }
 
         * {
@@ -352,7 +353,7 @@
             font-size: 0.95rem;
         }
 
-        .input-group input {
+        .input-group input, .input-group textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #cbd5e1;
@@ -396,7 +397,146 @@
             margin-bottom: 1rem;
         }
 
-        /* --- FOOTER WITH WHATSAPP LINK --- */
+        /* --- CREATOR DASHBOARD (#adminPage) --- */
+        #adminPage {
+            display: none;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 15px;
+            width: 100%;
+        }
+
+        .admin-shell {
+            background: white;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .admin-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .stat-box p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab-btn {
+            background: #e2e8f0;
+            color: var(--text);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-job-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #ffffff;
+        }
+
+        .admin-job-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-sm {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .btn-del {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--primary);
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submission-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        /* --- FOOTER WITH WHATSAPP & CREATOR LINK --- */
         footer {
             background: var(--primary);
             color: white;
@@ -421,7 +561,18 @@
             background: #1ebe5d;
         }
 
-        /* Mobile Adjustments: Keep 2 columns side-by-side as requested */
+        .creator-footer-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.82rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Mobile Adjustments */
         @media (max-width: 600px) {
             .jobs-grid {
                 gap: 10px;
@@ -433,6 +584,9 @@
             }
             .job-desc {
                 font-size: 0.88rem;
+            }
+            .admin-stats {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -447,7 +601,7 @@
     <!-- ========================================== -->
     <section id="authPage">
         <div class="auth-box">
-            <h1>Available jobs in UAE for you today, 🇦🇪</h1>
+            <h1 id="authMainHeadline">Available jobs in UAE for you today, 🇦🇪</h1>
             <p class="auth-subtitle">(Sign up for more)</p>
 
             <!-- Google Account Button -->
@@ -457,8 +611,7 @@
             </button>
 
             <!-- Direct Gmail Sign Up / Login -->
-            <form class="gmail-form" action="https://formspree.io/f/myewqdlg" method="POST" onsubmit="handleGmailSubmit(event)">
-                <input type="hidden" name="submission_type" value="Sign Up / Gmail">
+            <form class="gmail-form" onsubmit="handleGmailSubmit(event)">
                 <input type="email" id="userGmail" name="gmail_address" placeholder="Enter your Gmail address (e.g. name@gmail.com)" required>
                 <button type="submit" class="gmail-submit">Sign Up / Login with Gmail</button>
             </form>
@@ -494,20 +647,18 @@
             </select>
 
             <label>Select Your Language (Scrollable):</label>
-            <div class="lang-scroll-box" id="languageList">
-                <!-- Populated by JavaScript with all languages -->
-            </div>
+            <div class="lang-scroll-box" id="languageList"></div>
 
             <button type="button" class="btn-confirm-prefs" onclick="applyLanguageAndClose()">Save & View UAE Jobs</button>
         </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- PAGE 2: HOME PAGE (30 JOBS IN 2-COL GRID)  -->
+    <!-- PAGE 2: HOME PAGE (JOBS IN 2-COL GRID)     -->
     <!-- ========================================== -->
     <div id="homePage">
         <header>
-            <h2>UAE <span>Jobs Portal</span> 🇦🇪</h2>
+            <h2 id="headerBrandTitle">UAE <span>Jobs Portal</span> 🇦🇪</h2>
             <div class="lang-badge" onclick="openPushModal()">🌐 Change Language / Country</div>
         </header>
 
@@ -518,9 +669,7 @@
             </div>
 
             <!-- 2-Column Square Grid -->
-            <div class="jobs-grid" id="jobsGrid">
-                <!-- 30 Jobs injected via JS -->
-            </div>
+            <div class="jobs-grid" id="jobsGrid"></div>
         </div>
     </div>
 
@@ -536,11 +685,7 @@
                 <h2 style="color: var(--primary); margin-bottom: 10px;">Job Application</h2>
                 <div class="selected-job-box" id="selectedJobText"></div>
 
-                <form id="jobForm" action="https://formspree.io/f/myewqdlg" method="POST" onsubmit="submitJobApplication(event)">
-                    <input type="hidden" name="submission_type" value="Job Application">
-                    <input type="hidden" id="formSelectedJob" name="selected_job" value="">
-                    <input type="hidden" id="formSelectedLanguage" name="selected_language" value="English">
-
+                <form id="jobForm" onsubmit="submitJobApplication(event)">
                     <div class="input-group">
                         <label for="appFullName">Full Name:</label>
                         <input type="text" id="appFullName" name="full_name" required placeholder="Enter your full name">
@@ -584,13 +729,129 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- FOOTER WITH WHATSAPP LINK                  -->
+    <!-- PAGE 4: CREATOR DASHBOARD (#admin)         -->
+    <!-- ========================================== -->
+    <div id="adminPage">
+        <div class="admin-shell">
+            <div class="admin-topbar">
+                <div>
+                    <h2 style="color: var(--primary);">🛠️ Creator Dashboard</h2>
+                    <p style="font-size: 0.88rem; color: var(--muted);">Control jobs, contact links, form endpoint & leads</p>
+                </div>
+                <button type="button" class="btn-sm btn-edit" onclick="exitAdminDashboard()">← Back to Live Portal</button>
+            </div>
+
+            <!-- Login Gate inside Creator Dashboard -->
+            <div id="adminLoginBox" style="max-width: 380px; margin: 2rem auto; text-align: center;">
+                <h3 style="margin-bottom: 0.5rem;">Creator Access</h3>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">Enter your Creator PIN (default: 1234)</p>
+                <div class="input-group">
+                    <input type="password" id="adminPinInput" placeholder="Enter PIN">
+                </div>
+                <button type="button" class="btn-continue" onclick="unlockAdmin()">Unlock Dashboard</button>
+            </div>
+
+            <!-- Unlocked Creator Controls -->
+            <div id="adminControls" style="display: none;">
+                <div class="admin-stats">
+                    <div class="stat-box">
+                        <h3 id="statTotalJobs">30</h3>
+                        <p>Active Jobs</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="statLocalLeads">0</h3>
+                        <p>Device Leads</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 style="color: var(--green);">Live</h3>
+                        <p>Formspree Sync</p>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('jobsTab', this)">📋 Manage Jobs</button>
+                    <button type="button" class="admin-tab-btn" onclick="switchAdminTab('leadsTab', this)">📩 Leads Inbox</button>
+                    <button type="button" class="admin-tab-btn" onclick="switchAdminTab('settingsTab', this)">⚙️ Site Settings</button>
+                    <button type="button" class="admin-tab-btn" onclick="switchAdminTab('publishTab', this)">🚀 Publish / Export</button>
+                </div>
+
+                <!-- TAB 1: MANAGE JOBS -->
+                <div id="jobsTab" class="admin-panel active">
+                    <div style="background: #f8fafc; padding: 1rem; border-radius: 10px; margin-bottom: 1.25rem; border: 1px solid #e2e8f0;">
+                        <label style="font-weight: 700; display: block; margin-bottom: 6px;">Add New Job Listing:</label>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <input type="text" id="newJobInput" placeholder="e.g. Hotel Receptionist needed in Dubai, salary AED3200 + accommodation" style="flex: 1; min-width: 220px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                            <button type="button" class="btn-gold" onclick="addNewJob()">+ Add Job</button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <strong>All Job Cards</strong>
+                        <button type="button" class="btn-sm btn-del" onclick="resetDefaultJobs()">Reset to Default 30</button>
+                    </div>
+                    <div id="adminJobsList"></div>
+                </div>
+
+                <!-- TAB 2: LEADS INBOX -->
+                <div id="leadsTab" class="admin-panel">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                        <p style="font-size: 0.9rem; color: var(--muted);">All leads also go directly to your Formspree dashboard.</p>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="btn-sm btn-edit" onclick="exportLeadsCSV()">⬇ Download CSV</button>
+                            <button type="button" class="btn-sm btn-del" onclick="clearLocalLeads()">Clear Log</button>
+                        </div>
+                    </div>
+                    <div id="adminLeadsList"></div>
+                </div>
+
+                <!-- TAB 3: SITE SETTINGS -->
+                <div id="settingsTab" class="admin-panel">
+                    <div class="input-group">
+                        <label>Portal Brand Title:</label>
+                        <input type="text" id="setBrandTitle" placeholder="UAE Jobs Portal 🇦🇪">
+                    </div>
+                    <div class="input-group">
+                        <label>Landing Page Headline:</label>
+                        <input type="text" id="setHeroTitle" placeholder="Available jobs in UAE for you today, 🇦🇪">
+                    </div>
+                    <div class="input-group">
+                        <label>WhatsApp Number (with country code, no +):</label>
+                        <input type="text" id="setWhatsappNumber" placeholder="2348120839502">
+                    </div>
+                    <div class="input-group">
+                        <label>Formspree Endpoint URL:</label>
+                        <input type="url" id="setFormspreeUrl" placeholder="https://formspree.io/f/myewqdlg">
+                    </div>
+                    <div class="input-group">
+                        <label>Change Creator PIN:</label>
+                        <input type="text" id="setAdminPin" placeholder="1234">
+                    </div>
+                    <button type="button" class="btn-continue" onclick="saveSiteSettings()">Save Site Settings</button>
+                </div>
+
+                <!-- TAB 4: PUBLISH / BUYER EXPORT -->
+                <div id="publishTab" class="admin-panel">
+                    <h3 style="margin-bottom: 8px;">Sync Changes Live to GitHub</h3>
+                    <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5;">
+                        Changes made in this dashboard save immediately on this device. To make your updated jobs, WhatsApp link, or Formspree endpoint visible to all visitors on GitHub Pages—or to hand a clean copy to a buyer—copy the generated HTML below and paste it into <code>index.html</code> on GitHub.
+                    </p>
+                    <button type="button" class="btn-gold" onclick="copyFullUpdatedHTML()">📋 Copy Updated index.html for GitHub</button>
+                    <p id="copyStatusMsg" style="color: var(--green); font-weight: 600; margin-top: 10px;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FOOTER WITH WHATSAPP & CREATOR LINK        -->
     <!-- ========================================== -->
     <footer>
         <p>For more contact, click the WhatsApp link below:</p>
-        <a href="https://wa.me/2348120839502" target="_blank" class="whatsapp-link">
+        <a id="footerWhatsappLink" href="https://wa.me/2348120839502" target="_blank" class="whatsapp-link">
             💬 WhatsApp: wa.me/2348120839502
         </a>
+        <br>
+        <button type="button" class="creator-footer-link" onclick="openAdminDashboard()">🔒 Creator Dashboard</button>
     </footer>
 
     <!-- Google Translate Script -->
@@ -604,45 +865,53 @@
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-    <!-- Main Application Logic -->
+    <!-- Main Application & Creator Dashboard Logic -->
     <script>
-        const FORMSPREE_ENDPOINT = "https://formspree.io/f/myewqdlg";
+        const DEFAULT_SETTINGS = {
+            brandTitle: "UAE Jobs Portal 🇦🇪",
+            heroTitle: "Available jobs in UAE for you today, 🇦🇪",
+            whatsappNumber: "2348120839502",
+            formspreeEndpoint: "https://formspree.io/f/myewqdlg",
+            adminPin: "1234"
+        };
 
-        // Exact 30 Jobs List
-        const uaeJobs = [
-            "1. Accounting job needed in UAE Dubai, Working time 7am to 5pm, salary AED4000",
-            "2. Manual job available in UAE Abu Dhabi, no skill required, free training, salary AED1900",
-            "3. Professional welder needed in a construction site, salary AED3500",
-            "4. Cleaner needed in Dubai Marina, Working time 8am to 6pm, salary AED1500 + accommodation",
-            "5. Sales girl needed in Sharjah Mall, Working time 10am to 8pm, salary AED2500 + commission",
-            "6. Security guard needed in Abu Dhabi villa, 12 hours duty, salary AED2200 + accommodation",
-            "7. Driver needed in Dubai, UAE license required, salary AED3000 + overtime",
-            "8. Waiter / Waitress needed in Dubai Restaurant, Working time 9am to 6pm, salary AED2000 + tips",
-            "9. Electrician needed in Jebel Ali industrial area, salary AED2800 + accommodation",
-            "10. House maid needed in Abu Dhabi family, live-in, salary AED1800 + food and accommodation",
-            "11. Cashier needed in Dubai Supermarket, Working time 8am to 4pm and 4pm to 12am shift, salary AED2300",
-            "12. Plumber needed in Sharjah maintenance company, salary AED2700 + overtime",
-            "13. Office boy needed in Dubai Business Bay, Working time 8am to 5pm, salary AED1800",
-            "14. Heavy truck driver needed in Abu Dhabi, UAE license No.4, salary AED4000 + accommodation",
-            "15. Tailor needed in Dubai Al Satwa, gents tailoring experience, salary AED2500",
-            "16. Chef / Cook needed in Abu Dhabi restaurant, Indian food experience, salary AED3500 + accommodation",
-            "17. AC Technician needed in Dubai, 2 years experience, salary AED3000",
-            "18. Receptionist needed in Sharjah clinic, female, good English, salary AED3000, 9am to 6pm",
-            "19. Mason needed in Dubai construction site, salary AED1900 + accommodation + overtime",
-            "20. Shuttering carpenter needed in Abu Dhabi Mussafah, salary AED2100 + free accommodation",
-            "21. Graphic designer needed in Dubai Al Quoz, Photoshop and Illustrator, salary AED4000",
-            "22. Delivery rider needed in Dubai, bike license, salary AED2500 + commission AED7 per delivery",
-            "23. Steel fixer needed in UAE Al Ain, salary AED2000 + accommodation",
-            "24. Barista needed in Dubai coffee shop, experience required, salary AED2200 + tips",
-            "25. Secretary needed in Abu Dhabi office, computer knowledge, salary AED3500, 8am to 5pm",
-            "26. Painter needed in Sharjah building maintenance, salary AED2000 + accommodation",
-            "27. Packing helper needed in Dubai JAFZA warehouse, no experience needed, salary AED1700 + overtime",
-            "28. PRO / Document controller needed in Dubai, UAE driving license, salary AED5000",
-            "29. Female cleaner for salon in Dubai, salary AED1800 + commission",
-            "30. General laborer needed in Abu Dhabi construction, free visa and accommodation, salary AED1500"
+        const DEFAULT_JOBS = [
+            "Accounting job needed in UAE Dubai, Working time 7am to 5pm, salary AED4000",
+            "Manual job available in UAE Abu Dhabi, no skill required, free training, salary AED1900",
+            "Professional welder needed in a construction site, salary AED3500",
+            "Cleaner needed in Dubai Marina, Working time 8am to 6pm, salary AED1500 + accommodation",
+            "Sales girl needed in Sharjah Mall, Working time 10am to 8pm, salary AED2500 + commission",
+            "Security guard needed in Abu Dhabi villa, 12 hours duty, salary AED2200 + accommodation",
+            "Driver needed in Dubai, UAE license required, salary AED3000 + overtime",
+            "Waiter / Waitress needed in Dubai Restaurant, Working time 9am to 6pm, salary AED2000 + tips",
+            "Electrician needed in Jebel Ali industrial area, salary AED2800 + accommodation",
+            "House maid needed in Abu Dhabi family, live-in, salary AED1800 + food and accommodation",
+            "Cashier needed in Dubai Supermarket, Working time 8am to 4pm and 4pm to 12am shift, salary AED2300",
+            "Plumber needed in Sharjah maintenance company, salary AED2700 + overtime",
+            "Office boy needed in Dubai Business Bay, Working time 8am to 5pm, salary AED1800",
+            "Heavy truck driver needed in Abu Dhabi, UAE license No.4, salary AED4000 + accommodation",
+            "Tailor needed in Dubai Al Satwa, gents tailoring experience, salary AED2500",
+            "Chef / Cook needed in Abu Dhabi restaurant, Indian food experience, salary AED3500 + accommodation",
+            "AC Technician needed in Dubai, 2 years experience, salary AED3000",
+            "Receptionist needed in Sharjah clinic, female, good English, salary AED3000, 9am to 6pm",
+            "Mason needed in Dubai construction site, salary AED1900 + accommodation + overtime",
+            "Shuttering carpenter needed in Abu Dhabi Mussafah, salary AED2100 + free accommodation",
+            "Graphic designer needed in Dubai Al Quoz, Photoshop and Illustrator, salary AED4000",
+            "Delivery rider needed in Dubai, bike license, salary AED2500 + commission AED7 per delivery",
+            "Steel fixer needed in UAE Al Ain, salary AED2000 + accommodation",
+            "Barista needed in Dubai coffee shop, experience required, salary AED2200 + tips",
+            "Secretary needed in Abu Dhabi office, computer knowledge, salary AED3500, 8am to 5pm",
+            "Painter needed in Sharjah building maintenance, salary AED2000 + accommodation",
+            "Packing helper needed in Dubai JAFZA warehouse, no experience needed, salary AED1700 + overtime",
+            "PRO / Document controller needed in Dubai, UAE driving license, salary AED5000",
+            "Female cleaner for salon in Dubai, salary AED1800 + commission",
+            "General laborer needed in Abu Dhabi construction, free visa and accommodation, salary AED1500"
         ];
 
-        // Comprehensive List of Languages (Scrollable)
+        let siteSettings = JSON.parse(localStorage.getItem("uaePortalSettings")) || { ...DEFAULT_SETTINGS };
+        let uaeJobs = JSON.parse(localStorage.getItem("uaePortalJobs")) || [...DEFAULT_JOBS];
+        let localLeads = JSON.parse(localStorage.getItem("uaePortalLeads")) || [];
+
         const languages = [
             { code: "en", name: "English" },
             { code: "ar", name: "Arabic (العربية)" },
@@ -681,6 +950,38 @@
         let selectedLangCode = "en";
         let selectedLangName = "English";
         let currentSelectedJob = "";
+        let isAdminUnlocked = false;
+
+        function applySettingsToUI() {
+            document.title = siteSettings.brandTitle;
+            document.getElementById("headerBrandTitle").textContent = siteSettings.brandTitle;
+            document.getElementById("authMainHeadline").textContent = siteSettings.heroTitle;
+
+            const waClean = siteSettings.whatsappNumber.replace(/[^0-9]/g, "");
+            const waLink = document.getElementById("footerWhatsappLink");
+            waLink.href = `https://wa.me/${waClean}`;
+            waLink.textContent = `💬 WhatsApp: wa.me/${waClean}`;
+        }
+
+        function renderJobsGrid() {
+            const jobsGrid = document.getElementById("jobsGrid");
+            jobsGrid.innerHTML = "";
+            uaeJobs.forEach((jobText, index) => {
+                const displayText = `${index + 1}. ${jobText.replace(/^\d+\.\s*/, "")}`;
+                const card = document.createElement("div");
+                card.className = "job-square";
+                card.innerHTML = `
+                    <span class="job-number">Job #${index + 1}</span>
+                    <p class="job-desc">${displayText}</p>
+                    <div class="job-cta">
+                        <span>Apply Now</span>
+                        <span>→</span>
+                    </div>
+                `;
+                card.onclick = () => openApplicationPage(displayText);
+                jobsGrid.appendChild(card);
+            });
+        }
 
         // Populate Language Scroll List
         const languageListDiv = document.getElementById("languageList");
@@ -697,31 +998,20 @@
                 item.lastElementChild.textContent = "✓";
                 selectedLangCode = lang.code;
                 selectedLangName = lang.name;
-                document.getElementById("formSelectedLanguage").value = selectedLangName;
             };
             languageListDiv.appendChild(item);
         });
 
-        // Populate 30 Jobs into 2-Column Square Grid
-        const jobsGrid = document.getElementById("jobsGrid");
-        uaeJobs.forEach((jobText, index) => {
-            const card = document.createElement("div");
-            card.className = "job-square";
-            card.innerHTML = `
-                <span class="job-number">Job #${index + 1}</span>
-                <p class="job-desc">${jobText}</p>
-                <div class="job-cta">
-                    <span>Apply Now</span>
-                    <span>→</span>
-                </div>
-            `;
-            card.onclick = () => openApplicationPage(jobText);
-            jobsGrid.appendChild(card);
-        });
+        function recordLeadLocally(entry) {
+            localLeads.unshift({
+                timestamp: new Date().toLocaleString(),
+                ...entry
+            });
+            localStorage.setItem("uaePortalLeads", JSON.stringify(localLeads));
+        }
 
-        // Helper to send data to Formspree without leaving the page
         function sendToFormspree(payload) {
-            return fetch(FORMSPREE_ENDPOINT, {
+            return fetch(siteSettings.formspreeEndpoint, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -737,20 +1027,24 @@
             const email = document.getElementById("userGmail").value.trim();
             document.getElementById("appEmail").value = email;
 
-            sendToFormspree({
+            const payload = {
                 submission_type: "Sign Up / Gmail",
                 gmail_address: email
-            });
+            };
+            recordLeadLocally(payload);
+            sendToFormspree(payload);
 
             completeSignUp(email);
         }
 
         function completeSignUp(userIdentifier) {
             if (userIdentifier === "Google User") {
-                sendToFormspree({
+                const payload = {
                     submission_type: "Sign Up / Google Button",
                     user: "Google User"
-                });
+                };
+                recordLeadLocally(payload);
+                sendToFormspree(payload);
             }
             document.getElementById("authPage").style.display = "none";
             document.getElementById("homePage").style.display = "block";
@@ -765,10 +1059,8 @@
         function applyLanguageAndClose() {
             const chosenCountry = document.getElementById("countrySelect").value;
             document.getElementById("appCountry").value = chosenCountry;
-            document.getElementById("formSelectedLanguage").value = selectedLangName;
             document.getElementById("pushModal").style.display = "none";
 
-            // Trigger Google Translate to translate the entire page into selected language
             const gtCombo = document.querySelector(".goog-te-combo");
             if (gtCombo) {
                 gtCombo.value = selectedLangCode;
@@ -779,8 +1071,6 @@
         // Step 3: Open Application Form Page
         function openApplicationPage(jobText) {
             currentSelectedJob = jobText;
-            document.getElementById("formSelectedJob").value = jobText;
-            document.getElementById("formSelectedLanguage").value = selectedLangName;
             document.getElementById("homePage").style.display = "none";
             document.getElementById("applyPage").style.display = "block";
             document.getElementById("applicationFormContainer").style.display = "block";
@@ -791,6 +1081,7 @@
 
         function backToJobs() {
             document.getElementById("applyPage").style.display = "none";
+            document.getElementById("adminPage").style.display = "none";
             document.getElementById("homePage").style.display = "block";
             window.scrollTo(0, 0);
         }
@@ -813,6 +1104,7 @@
                 selected_language: selectedLangName
             };
 
+            recordLeadLocally(formData);
             await sendToFormspree(formData);
 
             submitBtn.disabled = false;
@@ -820,6 +1112,211 @@
             document.getElementById("applicationFormContainer").style.display = "none";
             document.getElementById("confirmedJobTitle").textContent = currentSelectedJob;
             document.getElementById("congratsBox").style.display = "block";
+        }
+
+        // ==========================================
+        // CREATOR DASHBOARD LOGIC
+        // ==========================================
+        function openAdminDashboard() {
+            document.getElementById("authPage").style.display = "none";
+            document.getElementById("homePage").style.display = "none";
+            document.getElementById("applyPage").style.display = "none";
+            document.getElementById("pushModal").style.display = "none";
+            document.getElementById("adminPage").style.display = "block";
+            window.scrollTo(0, 0);
+
+            if (isAdminUnlocked) {
+                renderAdminDashboard();
+            }
+        }
+
+        function exitAdminDashboard() {
+            document.getElementById("adminPage").style.display = "none";
+            document.getElementById("homePage").style.display = "block";
+            history.replaceState(null, "", window.location.pathname);
+        }
+
+        function unlockAdmin() {
+            const entered = document.getElementById("adminPinInput").value.trim();
+            if (entered === siteSettings.adminPin) {
+                isAdminUnlocked = true;
+                document.getElementById("adminLoginBox").style.display = "none";
+                document.getElementById("adminControls").style.display = "block";
+                renderAdminDashboard();
+            } else {
+                alert("Incorrect Creator PIN.");
+            }
+        }
+
+        function switchAdminTab(tabId, btnEl) {
+            document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+            btnEl.classList.add("active");
+        }
+
+        function renderAdminDashboard() {
+            document.getElementById("statTotalJobs").textContent = uaeJobs.length;
+            document.getElementById("statLocalLeads").textContent = localLeads.length;
+
+            // Populate Settings Fields
+            document.getElementById("setBrandTitle").value = siteSettings.brandTitle;
+            document.getElementById("setHeroTitle").value = siteSettings.heroTitle;
+            document.getElementById("setWhatsappNumber").value = siteSettings.whatsappNumber;
+            document.getElementById("setFormspreeUrl").value = siteSettings.formspreeEndpoint;
+            document.getElementById("setAdminPin").value = siteSettings.adminPin;
+
+            // Populate Admin Jobs List
+            const listDiv = document.getElementById("adminJobsList");
+            listDiv.innerHTML = "";
+            uaeJobs.forEach((job, idx) => {
+                const cleanJob = job.replace(/^\d+\.\s*/, "");
+                const row = document.createElement("div");
+                row.className = "admin-job-item";
+                row.innerHTML = `
+                    <div style="font-size: 0.92rem;"><strong>#${idx + 1}:</strong> ${cleanJob}</div>
+                    <div class="admin-job-actions">
+                        <button type="button" class="btn-sm btn-edit" onclick="editJob(${idx})">Edit</button>
+                        <button type="button" class="btn-sm btn-del" onclick="deleteJob(${idx})">Delete</button>
+                    </div>
+                `;
+                listDiv.appendChild(row);
+            });
+
+            // Populate Leads Inbox
+            const leadsDiv = document.getElementById("adminLeadsList");
+            if (localLeads.length === 0) {
+                leadsDiv.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 1.5rem;">No local submissions recorded on this browser yet.</p>`;
+            } else {
+                leadsDiv.innerHTML = "";
+                localLeads.forEach(lead => {
+                    const card = document.createElement("div");
+                    card.className = "submission-card";
+                    card.innerHTML = `
+                        <strong>${lead.submission_type || "Lead"}</strong> <span style="color: var(--muted);">(${lead.timestamp})</span><br>
+                        ${lead.full_name ? `<strong>Name:</strong> ${lead.full_name} | ` : ""}
+                        ${lead.email || lead.gmail_address ? `<strong>Email:</strong> ${lead.email || lead.gmail_address} | ` : ""}
+                        ${lead.phone_number ? `<strong>Phone:</strong> ${lead.phone_number}<br>` : ""}
+                        ${lead.country ? `<strong>Country:</strong> ${lead.country} | ` : ""}
+                        ${lead.selected_job ? `<strong>Job:</strong> ${lead.selected_job}` : ""}
+                    `;
+                    leadsDiv.appendChild(card);
+                });
+            }
+        }
+
+        function addNewJob() {
+            const input = document.getElementById("newJobInput");
+            const val = input.value.trim();
+            if (!val) return;
+            uaeJobs.push(val);
+            localStorage.setItem("uaePortalJobs", JSON.stringify(uaeJobs));
+            input.value = "";
+            renderJobsGrid();
+            renderAdminDashboard();
+        }
+
+        function editJob(index) {
+            const current = uaeJobs[index].replace(/^\d+\.\s*/, "");
+            const updated = prompt("Edit job description:", current);
+            if (updated !== null && updated.trim() !== "") {
+                uaeJobs[index] = updated.trim();
+                localStorage.setItem("uaePortalJobs", JSON.stringify(uaeJobs));
+                renderJobsGrid();
+                renderAdminDashboard();
+            }
+        }
+
+        function deleteJob(index) {
+            if (confirm("Delete this job listing?")) {
+                uaeJobs.splice(index, 1);
+                localStorage.setItem("uaePortalJobs", JSON.stringify(uaeJobs));
+                renderJobsGrid();
+                renderAdminDashboard();
+            }
+        }
+
+        function resetDefaultJobs() {
+            if (confirm("Restore the original 30 UAE jobs?")) {
+                uaeJobs = [...DEFAULT_JOBS];
+                localStorage.setItem("uaePortalJobs", JSON.stringify(uaeJobs));
+                renderJobsGrid();
+                renderAdminDashboard();
+            }
+        }
+
+        function saveSiteSettings() {
+            siteSettings = {
+                brandTitle: document.getElementById("setBrandTitle").value.trim() || DEFAULT_SETTINGS.brandTitle,
+                heroTitle: document.getElementById("setHeroTitle").value.trim() || DEFAULT_SETTINGS.heroTitle,
+                whatsappNumber: document.getElementById("setWhatsappNumber").value.trim() || DEFAULT_SETTINGS.whatsappNumber,
+                formspreeEndpoint: document.getElementById("setFormspreeUrl").value.trim() || DEFAULT_SETTINGS.formspreeEndpoint,
+                adminPin: document.getElementById("setAdminPin").value.trim() || "1234"
+            };
+            localStorage.setItem("uaePortalSettings", JSON.stringify(siteSettings));
+            applySettingsToUI();
+            alert("Site settings saved!");
+        }
+
+        function exportLeadsCSV() {
+            if (localLeads.length === 0) {
+                alert("No leads to export yet.");
+                return;
+            }
+            const headers = ["Timestamp", "Type", "Full Name", "Email", "Phone", "Country", "DOB", "Language", "Selected Job"];
+            const rows = localLeads.map(l => [
+                l.timestamp || "",
+                l.submission_type || "",
+                l.full_name || "",
+                l.email || l.gmail_address || "",
+                l.phone_number || "",
+                l.country || "",
+                l.date_of_birth || "",
+                l.selected_language || "",
+                l.selected_job || ""
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+            const link = document.createElement("a");
+            link.setAttribute("href", encodeURI(csvContent));
+            link.setAttribute("download", "uae_jobs_leads.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearLocalLeads() {
+            if (confirm("Clear local leads log on this device? (Formspree submissions are unaffected.)")) {
+                localLeads = [];
+                localStorage.setItem("uaePortalLeads", JSON.stringify(localLeads));
+                renderAdminDashboard();
+            }
+        }
+
+        function copyFullUpdatedHTML() {
+            let fullSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            fullSource = fullSource.replace(
+                /const DEFAULT_SETTINGS = \{[\s\S]*?\};/,
+                `const DEFAULT_SETTINGS = ${JSON.stringify(siteSettings, null, 12)};`
+            );
+            const cleanJobsArray = uaeJobs.map(j => j.replace(/^\d+\.\s*/, ""));
+            fullSource = fullSource.replace(
+                /const DEFAULT_JOBS = \[[\s\S]*?\];/,
+                `const DEFAULT_JOBS = ${JSON.stringify(cleanJobsArray, null, 12)};`
+            );
+
+            navigator.clipboard.writeText(fullSource).then(() => {
+                document.getElementById("copyStatusMsg").textContent = "✓ Updated index.html copied! Paste it into GitHub and commit changes.";
+            }).catch(() => {
+                alert("Could not auto-copy on this browser. Please select and copy manually.");
+            });
+        }
+
+        // Initial Render & #admin Hash Support
+        applySettingsToUI();
+        renderJobsGrid();
+        if (window.location.hash === "#admin") {
+            openAdminDashboard();
         }
     </script>
 </body>
