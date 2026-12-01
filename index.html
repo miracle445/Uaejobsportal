@@ -14,6 +14,7 @@
             --text: #1e293b;
             --muted: #64748b;
             --green: #16a34a;
+            --whatsapp: #25D366;
             --danger: #dc2626;
         }
 
@@ -173,7 +174,6 @@
             font-size: 1rem;
         }
 
-        /* Scrollable Language Box */
         .lang-scroll-box {
             max-height: 180px;
             overflow-y: auto;
@@ -210,7 +210,7 @@
             cursor: pointer;
         }
 
-        /* --- HOME PAGE (JOBS GRID) --- */
+        /* --- HOME PAGE (JOBS GRID & MONETIZATION BANNER) --- */
         #homePage {
             display: none;
             flex: 1;
@@ -261,12 +261,10 @@
             background: var(--card-bg);
             border: 2px solid #e2e8f0;
             border-radius: 14px;
-            padding: 1.5rem;
-            aspect-ratio: 1 / 1;
+            padding: 1.35rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            cursor: pointer;
             transition: all 0.25s ease;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03);
         }
@@ -281,29 +279,100 @@
             background: var(--primary);
             color: var(--gold);
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             padding: 4px 10px;
             border-radius: 6px;
             align-self: flex-start;
+            margin-bottom: 10px;
         }
 
         .job-desc {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text);
             line-height: 1.45;
-            margin: auto 0;
+            margin: auto 0 14px;
+            cursor: pointer;
         }
 
-        .job-cta {
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.9rem;
+        .job-actions-bar {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 8px;
             border-top: 1px solid #f1f5f9;
             padding-top: 10px;
+        }
+
+        .btn-card-apply {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-card-wa {
+            background: #ecfdf5;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-card-wa:hover {
+            background: #dcfce7;
+        }
+
+        /* Monetization / Sponsor Banner spanning both columns */
+        .promo-banner-slot {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #0a2540 0%, #173d66 100%);
+            color: white;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 1.4rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 8px 20px rgba(10, 37, 64, 0.15);
+        }
+
+        .promo-tag {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .promo-cta-btn {
+            background: var(--gold);
+            color: var(--primary);
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            white-space: nowrap;
         }
 
         /* --- PAGE 3: APPLICATION FORM & CONGRATULATIONS PAGE --- */
@@ -353,7 +422,7 @@
             font-size: 0.95rem;
         }
 
-        .input-group input, .input-group textarea {
+        .input-group input, .input-group select, .input-group textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #cbd5e1;
@@ -376,6 +445,22 @@
 
         .btn-continue:hover {
             background: #163b61;
+        }
+
+        .btn-wa-large {
+            width: 100%;
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
         }
 
         /* Success Screen */
@@ -536,6 +621,13 @@
             line-height: 1.5;
         }
 
+        .settings-divider {
+            margin: 1.5rem 0 1rem;
+            padding-top: 1.2rem;
+            border-top: 2px solid #f1f5f9;
+            color: var(--primary);
+        }
+
         /* --- FOOTER WITH WHATSAPP & CREATOR LINK --- */
         footer {
             background: var(--primary);
@@ -548,7 +640,7 @@
         .whatsapp-link {
             display: inline-block;
             margin-top: 8px;
-            background: #25D366;
+            background: var(--whatsapp);
             color: white;
             text-decoration: none;
             padding: 10px 20px;
@@ -579,11 +671,13 @@
             }
             .job-square {
                 padding: 0.9rem;
-                aspect-ratio: auto;
-                min-height: 190px;
             }
             .job-desc {
-                font-size: 0.88rem;
+                font-size: 0.86rem;
+            }
+            .btn-card-apply, .btn-card-wa {
+                font-size: 0.78rem;
+                padding: 7px 8px;
             }
             .admin-stats {
                 grid-template-columns: 1fr;
@@ -665,10 +759,10 @@
         <div class="jobs-container">
             <div class="page-banner">
                 <h1>Available Jobs in UAE Today 🇦🇪</h1>
-                <p style="color: var(--muted);">Tap on any job square below to apply immediately</p>
+                <p style="color: var(--muted);">Apply online or fast-track your application via WhatsApp</p>
             </div>
 
-            <!-- 2-Column Square Grid -->
+            <!-- 2-Column Square Grid + Monetization Slot -->
             <div class="jobs-grid" id="jobsGrid"></div>
         </div>
     </div>
@@ -712,6 +806,7 @@
                     </div>
 
                     <button type="submit" id="submitAppBtn" class="btn-continue">Continue</button>
+                    <button type="button" class="btn-wa-large" onclick="quickApplyCurrentJobWhatsApp()">💬 Or Quick Apply via WhatsApp</button>
                 </form>
             </div>
 
@@ -723,6 +818,7 @@
                     Your details have been received for:<br>
                     <strong id="confirmedJobTitle" style="color: var(--primary);"></strong>
                 </p>
+                <button type="button" class="btn-wa-large" style="margin-bottom: 10px;" onclick="quickApplyCurrentJobWhatsApp()">💬 Confirm Fast-Track on WhatsApp</button>
                 <button type="button" class="btn-continue" onclick="backToJobs()">Browse More Jobs</button>
             </div>
         </div>
@@ -736,7 +832,7 @@
             <div class="admin-topbar">
                 <div>
                     <h2 style="color: var(--primary);">🛠️ Creator Dashboard</h2>
-                    <p style="font-size: 0.88rem; color: var(--muted);">Control jobs, contact links, form endpoint & leads</p>
+                    <p style="font-size: 0.88rem; color: var(--muted);">Control jobs, monetization banner, WhatsApp & leads</p>
                 </div>
                 <button type="button" class="btn-sm btn-edit" onclick="exitAdminDashboard()">← Back to Live Portal</button>
             </div>
@@ -764,14 +860,14 @@
                     </div>
                     <div class="stat-box">
                         <h3 style="color: var(--green);">Live</h3>
-                        <p>Formspree Sync</p>
+                        <p>Formspree + WA</p>
                     </div>
                 </div>
 
                 <div class="admin-tabs">
                     <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('jobsTab', this)">📋 Manage Jobs</button>
                     <button type="button" class="admin-tab-btn" onclick="switchAdminTab('leadsTab', this)">📩 Leads Inbox</button>
-                    <button type="button" class="admin-tab-btn" onclick="switchAdminTab('settingsTab', this)">⚙️ Site Settings</button>
+                    <button type="button" class="admin-tab-btn" onclick="switchAdminTab('settingsTab', this)">⚙️ Site & Promo Settings</button>
                     <button type="button" class="admin-tab-btn" onclick="switchAdminTab('publishTab', this)">🚀 Publish / Export</button>
                 </div>
 
@@ -795,7 +891,7 @@
                 <!-- TAB 2: LEADS INBOX -->
                 <div id="leadsTab" class="admin-panel">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-                        <p style="font-size: 0.9rem; color: var(--muted);">All leads also go directly to your Formspree dashboard.</p>
+                        <p style="font-size: 0.9rem; color: var(--muted);">Tracks online forms and WhatsApp Quick-Apply clicks.</p>
                         <div style="display: flex; gap: 8px;">
                             <button type="button" class="btn-sm btn-edit" onclick="exportLeadsCSV()">⬇ Download CSV</button>
                             <button type="button" class="btn-sm btn-del" onclick="clearLocalLeads()">Clear Log</button>
@@ -804,8 +900,9 @@
                     <div id="adminLeadsList"></div>
                 </div>
 
-                <!-- TAB 3: SITE SETTINGS -->
+                <!-- TAB 3: SITE & MONETIZATION SETTINGS -->
                 <div id="settingsTab" class="admin-panel">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">General & Contact Settings</h4>
                     <div class="input-group">
                         <label>Portal Brand Title:</label>
                         <input type="text" id="setBrandTitle" placeholder="UAE Jobs Portal 🇦🇪">
@@ -826,14 +923,40 @@
                         <label>Change Creator PIN:</label>
                         <input type="text" id="setAdminPin" placeholder="1234">
                     </div>
-                    <button type="button" class="btn-continue" onclick="saveSiteSettings()">Save Site Settings</button>
+
+                    <h4 class="settings-divider">💰 Monetization / Sponsor Banner Settings</h4>
+                    <div class="input-group">
+                        <label>Show Monetization Banner in Job Grid:</label>
+                        <select id="setPromoEnabled">
+                            <option value="true">Enabled (Visible to Visitors)</option>
+                            <option value="false">Hidden</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Banner Headline:</label>
+                        <input type="text" id="setPromoTitle" placeholder="Get a UAE-Standard CV & Visa Checklist">
+                    </div>
+                    <div class="input-group">
+                        <label>Banner Description:</label>
+                        <input type="text" id="setPromoDesc" placeholder="Boost your interview chances in Dubai & Abu Dhabi with an ATS-ready resume.">
+                    </div>
+                    <div class="input-group">
+                        <label>Banner Button Text:</label>
+                        <input type="text" id="setPromoBtnText" placeholder="Get Started →">
+                    </div>
+                    <div class="input-group">
+                        <label>Banner Link URL (Affiliate link, WhatsApp link, or Offer page):</label>
+                        <input type="url" id="setPromoUrl" placeholder="https://wa.me/2348120839502?text=I%20want%20the%20UAE%20CV%20package">
+                    </div>
+
+                    <button type="button" class="btn-continue" onclick="saveSiteSettings()">Save All Settings</button>
                 </div>
 
                 <!-- TAB 4: PUBLISH / BUYER EXPORT -->
                 <div id="publishTab" class="admin-panel">
                     <h3 style="margin-bottom: 8px;">Sync Changes Live to GitHub</h3>
                     <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5;">
-                        Changes made in this dashboard save immediately on this device. To make your updated jobs, WhatsApp link, or Formspree endpoint visible to all visitors on GitHub Pages—or to hand a clean copy to a buyer—copy the generated HTML below and paste it into <code>index.html</code> on GitHub.
+                        Changes made in this dashboard save immediately on this device. To make your updated jobs, monetization banner, WhatsApp link, or Formspree endpoint visible to all visitors on GitHub Pages—or to hand a clean copy to a buyer—copy the generated HTML below and paste it into <code>index.html</code> on GitHub.
                     </p>
                     <button type="button" class="btn-gold" onclick="copyFullUpdatedHTML()">📋 Copy Updated index.html for GitHub</button>
                     <p id="copyStatusMsg" style="color: var(--green); font-weight: 600; margin-top: 10px;"></p>
@@ -872,7 +995,12 @@
             heroTitle: "Available jobs in UAE for you today, 🇦🇪",
             whatsappNumber: "2348120839502",
             formspreeEndpoint: "https://formspree.io/f/myewqdlg",
-            adminPin: "1234"
+            adminPin: "1234",
+            promoEnabled: true,
+            promoTitle: "Get a UAE-Standard CV & Visa Readiness Pack",
+            promoDesc: "Stand out to Dubai & Abu Dhabi employers with a professional CV and relocation guide.",
+            promoBtnText: "Learn More →",
+            promoUrl: "https://wa.me/2348120839502?text=Hello%2C%20I%20am%20interested%20in%20the%20UAE%20CV%20%26%20Visa%20Readiness%20Pack"
         };
 
         const DEFAULT_JOBS = [
@@ -908,7 +1036,8 @@
             "General laborer needed in Abu Dhabi construction, free visa and accommodation, salary AED1500"
         ];
 
-        let siteSettings = JSON.parse(localStorage.getItem("uaePortalSettings")) || { ...DEFAULT_SETTINGS };
+        let savedSettings = JSON.parse(localStorage.getItem("uaePortalSettings")) || {};
+        let siteSettings = { ...DEFAULT_SETTINGS, ...savedSettings };
         let uaeJobs = JSON.parse(localStorage.getItem("uaePortalJobs")) || [...DEFAULT_JOBS];
         let localLeads = JSON.parse(localStorage.getItem("uaePortalLeads")) || [];
 
@@ -952,12 +1081,41 @@
         let currentSelectedJob = "";
         let isAdminUnlocked = false;
 
+        function getCleanWhatsAppNumber() {
+            return String(siteSettings.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(/[^0-9]/g, "");
+        }
+
+        function buildWhatsAppJobLink(jobTitle) {
+            const waClean = getCleanWhatsAppNumber();
+            const applicantName = (document.getElementById("appFullName")?.value || "").trim();
+            const applicantCountry = (document.getElementById("appCountry")?.value || document.getElementById("countrySelect")?.value || "").trim();
+            let msg = `Hello, I want to apply for this UAE job:\n*${jobTitle}*`;
+            if (applicantName) msg += `\nName: ${applicantName}`;
+            if (applicantCountry) msg += `\nCountry: ${applicantCountry}`;
+            return `https://wa.me/${waClean}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function triggerWhatsAppQuickApply(jobTitle) {
+            recordLeadLocally({
+                submission_type: "WhatsApp Quick Apply",
+                selected_job: jobTitle,
+                full_name: (document.getElementById("appFullName")?.value || "").trim(),
+                country: (document.getElementById("appCountry")?.value || document.getElementById("countrySelect")?.value || "").trim()
+            });
+            window.open(buildWhatsAppJobLink(jobTitle), "_blank");
+        }
+
+        function quickApplyCurrentJobWhatsApp() {
+            if (!currentSelectedJob) return;
+            triggerWhatsAppQuickApply(currentSelectedJob);
+        }
+
         function applySettingsToUI() {
             document.title = siteSettings.brandTitle;
             document.getElementById("headerBrandTitle").textContent = siteSettings.brandTitle;
             document.getElementById("authMainHeadline").textContent = siteSettings.heroTitle;
 
-            const waClean = siteSettings.whatsappNumber.replace(/[^0-9]/g, "");
+            const waClean = getCleanWhatsAppNumber();
             const waLink = document.getElementById("footerWhatsappLink");
             waLink.href = `https://wa.me/${waClean}`;
             waLink.textContent = `💬 WhatsApp: wa.me/${waClean}`;
@@ -973,13 +1131,36 @@
                 card.innerHTML = `
                     <span class="job-number">Job #${index + 1}</span>
                     <p class="job-desc">${displayText}</p>
-                    <div class="job-cta">
-                        <span>Apply Now</span>
-                        <span>→</span>
+                    <div class="job-actions-bar">
+                        <button type="button" class="btn-card-apply">
+                            <span>Apply Online</span>
+                            <span>→</span>
+                        </button>
+                        <button type="button" class="btn-card-wa">💬 Quick Apply via WhatsApp</button>
                     </div>
                 `;
-                card.onclick = () => openApplicationPage(displayText);
+                card.querySelector(".job-desc").onclick = () => openApplicationPage(displayText);
+                card.querySelector(".btn-card-apply").onclick = () => openApplicationPage(displayText);
+                card.querySelector(".btn-card-wa").onclick = (e) => {
+                    e.stopPropagation();
+                    triggerWhatsAppQuickApply(displayText);
+                };
                 jobsGrid.appendChild(card);
+
+                // Insert Monetization / Sponsor Banner after Job #6
+                if (index === 5 && siteSettings.promoEnabled) {
+                    const promoDiv = document.createElement("div");
+                    promoDiv.className = "promo-banner-slot";
+                    promoDiv.innerHTML = `
+                        <div style="flex: 1; min-width: 220px;">
+                            <span class="promo-tag">Featured Resource</span>
+                            <h3 style="font-size: 1.15rem; margin-bottom: 4px;">${siteSettings.promoTitle}</h3>
+                            <p style="font-size: 0.9rem; color: #e2e8f0;">${siteSettings.promoDesc}</p>
+                        </div>
+                        <a href="${siteSettings.promoUrl}" target="_blank" class="promo-cta-btn">${siteSettings.promoBtnText}</a>
+                    `;
+                    jobsGrid.appendChild(promoDiv);
+                }
             });
         }
 
@@ -1166,6 +1347,12 @@
             document.getElementById("setFormspreeUrl").value = siteSettings.formspreeEndpoint;
             document.getElementById("setAdminPin").value = siteSettings.adminPin;
 
+            document.getElementById("setPromoEnabled").value = String(siteSettings.promoEnabled);
+            document.getElementById("setPromoTitle").value = siteSettings.promoTitle;
+            document.getElementById("setPromoDesc").value = siteSettings.promoDesc;
+            document.getElementById("setPromoBtnText").value = siteSettings.promoBtnText;
+            document.getElementById("setPromoUrl").value = siteSettings.promoUrl;
+
             // Populate Admin Jobs List
             const listDiv = document.getElementById("adminJobsList");
             listDiv.innerHTML = "";
@@ -1251,11 +1438,17 @@
                 heroTitle: document.getElementById("setHeroTitle").value.trim() || DEFAULT_SETTINGS.heroTitle,
                 whatsappNumber: document.getElementById("setWhatsappNumber").value.trim() || DEFAULT_SETTINGS.whatsappNumber,
                 formspreeEndpoint: document.getElementById("setFormspreeUrl").value.trim() || DEFAULT_SETTINGS.formspreeEndpoint,
-                adminPin: document.getElementById("setAdminPin").value.trim() || "1234"
+                adminPin: document.getElementById("setAdminPin").value.trim() || "1234",
+                promoEnabled: document.getElementById("setPromoEnabled").value === "true",
+                promoTitle: document.getElementById("setPromoTitle").value.trim() || DEFAULT_SETTINGS.promoTitle,
+                promoDesc: document.getElementById("setPromoDesc").value.trim() || DEFAULT_SETTINGS.promoDesc,
+                promoBtnText: document.getElementById("setPromoBtnText").value.trim() || DEFAULT_SETTINGS.promoBtnText,
+                promoUrl: document.getElementById("setPromoUrl").value.trim() || DEFAULT_SETTINGS.promoUrl
             };
             localStorage.setItem("uaePortalSettings", JSON.stringify(siteSettings));
             applySettingsToUI();
-            alert("Site settings saved!");
+            renderJobsGrid();
+            alert("Site & monetization settings saved!");
         }
 
         function exportLeadsCSV() {
