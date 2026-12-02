@@ -137,102 +137,6 @@
             font-size: 0.72rem;
         }
 
-        /* --- PAGE 1: SIGN UP / LANDING GATE --- */
-        #authPage {
-            flex: 1;
-            background: linear-gradient(rgba(10, 37, 64, 0.88), rgba(10, 37, 64, 0.94)),
-                        url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80') center/cover;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            color: white;
-        }
-
-        .auth-center-wrap {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 24px 20px;
-            width: 100%;
-        }
-
-        .auth-box {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 2.5rem 1.8rem;
-            border-radius: 16px;
-            max-width: 520px;
-            width: 100%;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            text-align: center;
-        }
-
-        .auth-box h1 {
-            font-size: 2rem;
-            margin-bottom: 0.75rem;
-            line-height: 1.3;
-        }
-
-        .auth-subtitle {
-            color: var(--gold);
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 1.8rem;
-        }
-
-        .google-btn {
-            background: #ffffff;
-            color: #3c4043;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            margin-bottom: 1rem;
-        }
-
-        .google-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
-        }
-
-        .gmail-form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 1rem;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            padding-top: 1.2rem;
-        }
-
-        .gmail-form input {
-            padding: 12px;
-            border-radius: 8px;
-            border: none;
-            font-size: 0.95rem;
-        }
-
-        .gmail-submit {
-            background: var(--gold);
-            color: var(--primary);
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
         /* --- PUSH NOTIFICATION MODAL (COUNTRY & LANGUAGE) --- */
         #pushModal {
             display: none;
@@ -321,7 +225,7 @@
 
         /* --- HOME PAGE (JOBS GRID & MONETIZATION BANNER) --- */
         #homePage {
-            display: none;
+            display: block;
             flex: 1;
         }
 
@@ -357,6 +261,12 @@
         .page-banner {
             text-align: center;
             margin-bottom: 1.75rem;
+        }
+
+        .page-banner h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
         }
 
         /* 2-Column Square Grid */
@@ -444,6 +354,22 @@
             background: #dcfce7;
         }
 
+        .btn-card-share {
+            background: #f8fafc;
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-card-share:hover {
+            background: #e2e8f0;
+        }
+
         /* Monetization / Sponsor Banner spanning both columns */
         .promo-banner-slot {
             grid-column: 1 / -1;
@@ -484,7 +410,7 @@
             white-space: nowrap;
         }
 
-        /* --- PAGE 3: APPLICATION FORM & CONGRATULATIONS PAGE --- */
+        /* --- PAGE 3: APPLICATION FORM & APPLICATION RECEIVED PAGE --- */
         #applyPage {
             display: none;
             max-width: 600px;
@@ -572,19 +498,19 @@
             text-decoration: none;
         }
 
-        /* Success Screen */
-        #congratsBox {
+        /* Application Received Screen */
+        #receivedBox {
             display: none;
             text-align: center;
             padding: 2rem 1rem;
         }
 
-        .congrats-icon {
+        .received-icon {
             font-size: 4rem;
             margin-bottom: 1rem;
         }
 
-        .congrats-title {
+        .received-title {
             color: var(--green);
             font-size: 1.8rem;
             font-weight: 800;
@@ -788,8 +714,8 @@
             .job-desc {
                 font-size: 0.86rem;
             }
-            .btn-card-apply, .btn-card-wa {
-                font-size: 0.78rem;
+            .btn-card-apply, .btn-card-wa, .btn-card-share {
+                font-size: 0.76rem;
                 padding: 7px 8px;
             }
             .admin-stats {
@@ -804,45 +730,15 @@
     <div id="google_translate_element" style="display:none;"></div>
 
     <!-- ========================================== -->
-    <!-- PAGE 1: FIRST PAGE (SIGN UP / LOGIN GATE)  -->
-    <!-- ========================================== -->
-    <section id="authPage">
-        <!-- Live Moving Workplace Showcase on Landing Screen -->
-        <div class="live-showcase-wrap">
-            <div class="live-showcase-badge"><span class="pulse-dot"></span> LIVE UAE WORKPLACE HIGHLIGHTS</div>
-            <div class="ticker-track" id="authTickerTrack"></div>
-        </div>
-
-        <div class="auth-center-wrap">
-            <div class="auth-box">
-                <h1 id="authMainHeadline">Available jobs in UAE for you today, 🇦🇪</h1>
-                <p class="auth-subtitle">(Sign up for more)</p>
-
-                <!-- Google Account Button -->
-                <button type="button" class="google-btn" onclick="completeSignUp('Google User')">
-                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google">
-                    Continue with Google
-                </button>
-
-                <!-- Direct Gmail Sign Up / Login -->
-                <form class="gmail-form" onsubmit="handleGmailSubmit(event)">
-                    <input type="email" id="userGmail" name="gmail_address" placeholder="Enter your Gmail address (e.g. name@gmail.com)" required>
-                    <button type="submit" class="gmail-submit">Sign Up / Login with Gmail</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========================================== -->
     <!-- PUSH NOTIFICATION: COUNTRY & LANGUAGE      -->
     <!-- ========================================== -->
     <div id="pushModal">
         <div class="push-card">
             <div class="push-header">
-                <span style="font-size: 1.5rem;">🔔</span>
-                <h3>Welcome! Customize Your Experience</h3>
+                <span style="font-size: 1.5rem;">🌐</span>
+                <h3>Customize Country & Language</h3>
             </div>
-            <p style="font-size: 0.9rem; color: var(--muted);">Please select your country and preferred language to continue.</p>
+            <p style="font-size: 0.9rem; color: var(--muted);">Select your country and preferred language.</p>
 
             <label for="countrySelect">Select Your Country:</label>
             <select id="countrySelect">
@@ -864,7 +760,7 @@
             <label>Select Your Language (Scrollable):</label>
             <div class="lang-scroll-box" id="languageList"></div>
 
-            <button type="button" class="btn-confirm-prefs" onclick="applyLanguageAndClose()">Save & View UAE Jobs</button>
+            <button type="button" class="btn-confirm-prefs" onclick="applyLanguageAndClose()">Save Preferences</button>
         </div>
     </div>
 
@@ -885,8 +781,8 @@
 
         <div class="jobs-container">
             <div class="page-banner">
-                <h1>Available Jobs in UAE Today 🇦🇪</h1>
-                <p style="color: var(--muted);">Apply online or fast-track your application via WhatsApp</p>
+                <h1 id="heroHeadline">Available Jobs in UAE Today 🇦🇪</h1>
+                <p style="color: var(--muted);">Browse openings and apply online or fast-track via WhatsApp</p>
             </div>
 
             <!-- 2-Column Square Grid + Monetization Slot -->
@@ -895,7 +791,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PAGE 3: APPLICATION FORM & CONGRATULATIONS -->
+    <!-- PAGE 3: APPLICATION FORM & RECEIVED STATUS -->
     <!-- ========================================== -->
     <div id="applyPage">
         <div class="form-card">
@@ -932,20 +828,21 @@
                         <input type="tel" id="appPhone" name="phone_number" required placeholder="Enter your phone number">
                     </div>
 
-                    <button type="submit" id="submitAppBtn" class="btn-continue">Continue</button>
+                    <button type="submit" id="submitAppBtn" class="btn-continue">Submit Application</button>
                     <button type="button" class="btn-wa-large" onclick="quickApplyCurrentJobWhatsApp()">💬 Or Quick Apply via WhatsApp</button>
                 </form>
             </div>
 
-            <!-- Congratulations View -->
-            <div id="congratsBox">
-                <div class="congrats-icon">🎉🇦🇪</div>
-                <div class="congrats-title">Congratulations you just got a job in the UAE</div>
-                <p style="color: var(--muted); margin-bottom: 1.5rem;">
-                    Your details have been received for:<br>
-                    <strong id="confirmedJobTitle" style="color: var(--primary);"></strong>
+            <!-- Application Received View -->
+            <div id="receivedBox">
+                <div class="received-icon">✅🇦🇪</div>
+                <div class="received-title">Application Received</div>
+                <p style="color: var(--muted); margin-bottom: 1.5rem; line-height: 1.5;">
+                    Thank you! Your application details have been received for:<br>
+                    <strong id="confirmedJobTitle" style="color: var(--primary);"></strong><br><br>
+                    Our team will review your submission and follow up via WhatsApp or Email if your profile matches an opening.
                 </p>
-                <button type="button" class="btn-wa-large" style="margin-bottom: 10px;" onclick="quickApplyCurrentJobWhatsApp()">💬 Confirm Fast-Track on WhatsApp</button>
+                <button type="button" class="btn-wa-large" style="margin-bottom: 10px;" onclick="quickApplyCurrentJobWhatsApp()">💬 Fast-Track Details on WhatsApp</button>
                 <button type="button" class="btn-continue" onclick="backToJobs()">Browse More Jobs</button>
             </div>
         </div>
@@ -1053,8 +950,8 @@
                         <input type="text" id="setBrandTitle" placeholder="UAE Jobs Portal 🇦🇪">
                     </div>
                     <div class="input-group">
-                        <label>Landing Page Headline:</label>
-                        <input type="text" id="setHeroTitle" placeholder="Available jobs in UAE for you today, 🇦🇪">
+                        <label>Main Page Headline:</label>
+                        <input type="text" id="setHeroTitle" placeholder="Available Jobs in UAE Today 🇦🇪">
                     </div>
                     <div class="input-group">
                         <label>WhatsApp Number (with country code, no +):</label>
@@ -1137,7 +1034,7 @@
     <script>
         const DEFAULT_SETTINGS = {
             brandTitle: "UAE Jobs Portal 🇦🇪",
-            heroTitle: "Available jobs in UAE for you today, 🇦🇪",
+            heroTitle: "Available Jobs in UAE Today 🇦🇪",
             whatsappNumber: "2348120839502",
             formspreeEndpoint: "https://formspree.io/f/myewqdlg",
             adminPin: "1234",
@@ -1261,25 +1158,21 @@
         let isAdminUnlocked = false;
 
         function renderShowcaseTickers() {
-            const tracks = [document.getElementById("authTickerTrack"), document.getElementById("homeTickerTrack")];
-            // Duplicate array so the infinite horizontal loop is seamless
+            const track = document.getElementById("homeTickerTrack");
+            if (!track) return;
             const loopItems = [...showcasePhotos, ...showcasePhotos];
-
-            tracks.forEach(track => {
-                if (!track) return;
-                track.innerHTML = "";
-                loopItems.forEach((item, idx) => {
-                    const card = document.createElement("div");
-                    card.className = "ticker-card";
-                    card.innerHTML = `
-                        <img src="${item.url}" alt="${item.caption}" style="animation-delay: -${(idx % 5) * 2}s;" onerror="this.src='https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80'">
-                        <div class="ticker-caption">
-                            <div>${item.caption}</div>
-                            <span>${item.tag || "UAE"}</span>
-                        </div>
-                    `;
-                    track.appendChild(card);
-                });
+            track.innerHTML = "";
+            loopItems.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "ticker-card";
+                card.innerHTML = `
+                    <img src="${item.url}" alt="${item.caption}" style="animation-delay: -${(idx % 5) * 2}s;" onerror="this.src='https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80'">
+                    <div class="ticker-caption">
+                        <div>${item.caption}</div>
+                        <span>${item.tag || "UAE"}</span>
+                    </div>
+                `;
+                track.appendChild(card);
             });
         }
 
@@ -1307,6 +1200,12 @@
             window.open(buildWhatsAppJobLink(jobTitle), "_blank");
         }
 
+        function shareJobOnWhatsApp(jobTitle) {
+            const portalUrl = window.location.href.split("#")[0];
+            const shareText = `Check out this UAE job opening:\n*${jobTitle}*\n\nApply here: ${portalUrl}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+        }
+
         function quickApplyCurrentJobWhatsApp() {
             if (!currentSelectedJob) return;
             triggerWhatsAppQuickApply(currentSelectedJob);
@@ -1315,7 +1214,7 @@
         function applySettingsToUI() {
             document.title = siteSettings.brandTitle;
             document.getElementById("headerBrandTitle").textContent = siteSettings.brandTitle;
-            document.getElementById("authMainHeadline").textContent = siteSettings.heroTitle;
+            document.getElementById("heroHeadline").textContent = siteSettings.heroTitle;
 
             const waClean = getCleanWhatsAppNumber();
             const waLink = document.getElementById("footerWhatsappLink");
@@ -1339,6 +1238,7 @@
                             <span>→</span>
                         </button>
                         <button type="button" class="btn-card-wa">💬 Quick Apply via WhatsApp</button>
+                        <button type="button" class="btn-card-share">📤 Share Job on WhatsApp</button>
                     </div>
                 `;
                 card.querySelector(".job-desc").onclick = () => openApplicationPage(displayText);
@@ -1346,6 +1246,10 @@
                 card.querySelector(".btn-card-wa").onclick = (e) => {
                     e.stopPropagation();
                     triggerWhatsAppQuickApply(displayText);
+                };
+                card.querySelector(".btn-card-share").onclick = (e) => {
+                    e.stopPropagation();
+                    shareJobOnWhatsApp(displayText);
                 };
                 jobsGrid.appendChild(card);
 
@@ -1404,37 +1308,7 @@
             }).catch(err => console.error("Formspree send error:", err));
         }
 
-        // Step 1: Handle Google / Gmail Sign Up
-        function handleGmailSubmit(e) {
-            e.preventDefault();
-            const email = document.getElementById("userGmail").value.trim();
-            document.getElementById("appEmail").value = email;
-
-            const payload = {
-                submission_type: "Sign Up / Gmail",
-                gmail_address: email
-            };
-            recordLeadLocally(payload);
-            sendToFormspree(payload);
-
-            completeSignUp(email);
-        }
-
-        function completeSignUp(userIdentifier) {
-            if (userIdentifier === "Google User") {
-                const payload = {
-                    submission_type: "Sign Up / Google Button",
-                    user: "Google User"
-                };
-                recordLeadLocally(payload);
-                sendToFormspree(payload);
-            }
-            document.getElementById("authPage").style.display = "none";
-            document.getElementById("homePage").style.display = "block";
-            openPushModal();
-        }
-
-        // Step 2: Push Notification for Country & Language
+        // Country & Language Modal
         function openPushModal() {
             document.getElementById("pushModal").style.display = "flex";
         }
@@ -1451,13 +1325,13 @@
             }
         }
 
-        // Step 3: Open Application Form Page
+        // Open Application Form Page
         function openApplicationPage(jobText) {
             currentSelectedJob = jobText;
             document.getElementById("homePage").style.display = "none";
             document.getElementById("applyPage").style.display = "block";
             document.getElementById("applicationFormContainer").style.display = "block";
-            document.getElementById("congratsBox").style.display = "none";
+            document.getElementById("receivedBox").style.display = "none";
             document.getElementById("selectedJobText").textContent = jobText;
             window.scrollTo(0, 0);
         }
@@ -1469,7 +1343,7 @@
             window.scrollTo(0, 0);
         }
 
-        // Step 4: Submit Form to Formspree & Show Congratulations Message
+        // Submit Form to Formspree & Show Application Received Message
         async function submitJobApplication(e) {
             e.preventDefault();
             const submitBtn = document.getElementById("submitAppBtn");
@@ -1491,17 +1365,16 @@
             await sendToFormspree(formData);
 
             submitBtn.disabled = false;
-            submitBtn.textContent = "Continue";
+            submitBtn.textContent = "Submit Application";
             document.getElementById("applicationFormContainer").style.display = "none";
             document.getElementById("confirmedJobTitle").textContent = currentSelectedJob;
-            document.getElementById("congratsBox").style.display = "block";
+            document.getElementById("receivedBox").style.display = "block";
         }
 
         // ==========================================
         // CREATOR DASHBOARD LOGIC
         // ==========================================
         function openAdminDashboard() {
-            document.getElementById("authPage").style.display = "none";
             document.getElementById("homePage").style.display = "none";
             document.getElementById("applyPage").style.display = "none";
             document.getElementById("pushModal").style.display = "none";
