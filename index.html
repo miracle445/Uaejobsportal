@@ -336,24 +336,6 @@
             align-items: center;
         }
 
-        .btn-card-wa {
-            background: #ecfdf5;
-            color: #15803d;
-            border: 1px solid #bbf7d0;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.84rem;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            display: block;
-        }
-
-        .btn-card-wa:hover {
-            background: #dcfce7;
-        }
-
         .btn-card-share {
             background: #f8fafc;
             color: var(--primary);
@@ -480,22 +462,6 @@
 
         .btn-continue:hover {
             background: #163b61;
-        }
-
-        .btn-wa-large {
-            width: 100%;
-            background: var(--whatsapp);
-            color: white;
-            border: none;
-            padding: 13px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 10px;
-            display: block;
-            text-align: center;
-            text-decoration: none;
         }
 
         /* Application Received Screen */
@@ -663,7 +629,7 @@
             color: var(--primary);
         }
 
-        /* --- ONE-BY-ONE UPWARD MOVING CUSTOMER REVIEWS AT BOTTOM --- */
+        /* --- ONE-BY-ONE UPWARD MOVING CUSTOMER REVIEWS (BOTTOM) --- */
         .bottom-reviews-section {
             background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
             border-top: 2px solid var(--gold);
@@ -800,7 +766,7 @@
             .job-desc {
                 font-size: 0.86rem;
             }
-            .btn-card-apply, .btn-card-wa, .btn-card-share {
+            .btn-card-apply, .btn-card-share {
                 font-size: 0.76rem;
                 padding: 7px 8px;
             }
@@ -875,7 +841,7 @@
         <div class="jobs-container">
             <div class="page-banner">
                 <h1 id="heroHeadline">Available Jobs in UAE Today 🇦🇪</h1>
-                <p style="color: var(--muted);">Browse 60 active openings and apply online or fast-track via WhatsApp</p>
+                <p style="color: var(--muted);">Browse 60 active openings and apply online today</p>
             </div>
 
             <!-- 2-Column Square Grid + Monetization Slot -->
@@ -922,7 +888,6 @@
                     </div>
 
                     <button type="submit" id="submitAppBtn" class="btn-continue">Submit Application</button>
-                    <button type="button" class="btn-wa-large" onclick="quickApplyCurrentJobWhatsApp()">💬 Or Quick Apply via WhatsApp</button>
                 </form>
             </div>
 
@@ -935,7 +900,6 @@
                     <strong id="confirmedJobTitle" style="color: var(--primary);"></strong><br><br>
                     Our team will review your submission and follow up via Email if your profile matches an opening.
                 </p>
-                <button type="button" class="btn-wa-large" style="margin-bottom: 10px;" onclick="quickApplyCurrentJobWhatsApp()">💬 Fast-Track Details on WhatsApp</button>
                 <button type="button" class="btn-continue" onclick="backToJobs()">Browse More Jobs</button>
             </div>
         </div>
@@ -1026,7 +990,7 @@
                 <!-- TAB 3: LEADS INBOX -->
                 <div id="leadsTab" class="admin-panel">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-                        <p style="font-size: 0.9rem; color: var(--muted);">Tracks online forms and WhatsApp Quick-Apply clicks.</p>
+                        <p style="font-size: 0.9rem; color: var(--muted);">Tracks online job applications submitted on this browser.</p>
                         <div style="display: flex; gap: 8px;">
                             <button type="button" class="btn-sm btn-edit" onclick="exportLeadsCSV()">⬇ Download CSV</button>
                             <button type="button" class="btn-sm btn-del" onclick="clearLocalLeads()">Clear Log</button>
@@ -1142,7 +1106,6 @@
             brandTitle: "UAE Jobs Portal 🇦🇪",
             heroTitle: "Available Jobs in UAE Today 🇦🇪",
             contactEmail: "uaejobsportal085@gmail.com",
-            whatsappNumber: "2348120839502",
             formspreeEndpoint: "https://formspree.io/f/myewqdlg",
             adminPin: "1234",
             promoEnabled: true,
@@ -1541,43 +1504,14 @@
             });
         }
 
-        function getCleanWhatsAppNumber() {
-            return String(siteSettings.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(/[^0-9]/g, "");
-        }
-
         function getContactEmail() {
             return String(siteSettings.contactEmail || DEFAULT_SETTINGS.contactEmail).trim();
-        }
-
-        function buildWhatsAppJobLink(jobTitle) {
-            const waClean = getCleanWhatsAppNumber();
-            const applicantName = (document.getElementById("appFullName")?.value || "").trim();
-            const applicantCountry = (document.getElementById("appCountry")?.value || document.getElementById("countrySelect")?.value || "").trim();
-            let msg = `Hello, I want to apply for this UAE job:\n*${jobTitle}*`;
-            if (applicantName) msg += `\nName: ${applicantName}`;
-            if (applicantCountry) msg += `\nCountry: ${applicantCountry}`;
-            return `https://wa.me/${waClean}?text=${encodeURIComponent(msg)}`;
-        }
-
-        function triggerWhatsAppQuickApply(jobTitle) {
-            recordLeadLocally({
-                submission_type: "WhatsApp Quick Apply",
-                selected_job: jobTitle,
-                full_name: (document.getElementById("appFullName")?.value || "").trim(),
-                country: (document.getElementById("appCountry")?.value || document.getElementById("countrySelect")?.value || "").trim()
-            });
-            window.open(buildWhatsAppJobLink(jobTitle), "_blank");
         }
 
         function shareJobOnWhatsApp(jobTitle) {
             const portalUrl = window.location.href.split("#")[0];
             const shareText = `Check out this UAE job opening:\n*${jobTitle}*\n\nApply here: ${portalUrl}`;
             window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
-        }
-
-        function quickApplyCurrentJobWhatsApp() {
-            if (!currentSelectedJob) return;
-            triggerWhatsAppQuickApply(currentSelectedJob);
         }
 
         function applySettingsToUI() {
@@ -1606,16 +1540,11 @@
                             <span>Apply Online</span>
                             <span>→</span>
                         </button>
-                        <button type="button" class="btn-card-wa">💬 Quick Apply via WhatsApp</button>
                         <button type="button" class="btn-card-share">📤 Share Job on WhatsApp</button>
                     </div>
                 `;
                 card.querySelector(".job-desc").onclick = () => openApplicationPage(displayText);
                 card.querySelector(".btn-card-apply").onclick = () => openApplicationPage(displayText);
-                card.querySelector(".btn-card-wa").onclick = (e) => {
-                    e.stopPropagation();
-                    triggerWhatsAppQuickApply(displayText);
-                };
                 card.querySelector(".btn-card-share").onclick = (e) => {
                     e.stopPropagation();
                     shareJobOnWhatsApp(displayText);
@@ -1677,9 +1606,22 @@
             }).catch(err => console.error("Formspree send error:", err));
         }
 
-        // Country & Language Modal
+        // Country & Language Modal + 35-Second Auto Popup
+        let hasAutoShownLangModal = false;
+
         function openPushModal() {
             document.getElementById("pushModal").style.display = "flex";
+        }
+
+        function scheduleAutoLanguagePopup() {
+            setTimeout(() => {
+                const modal = document.getElementById("pushModal");
+                const adminVisible = document.getElementById("adminPage")?.style.display === "block";
+                if (!hasAutoShownLangModal && modal && modal.style.display !== "flex" && !adminVisible) {
+                    hasAutoShownLangModal = true;
+                    openPushModal();
+                }
+            }, 35000);
         }
 
         function applyLanguageAndClose() {
@@ -2012,6 +1954,7 @@
         renderShowcaseTickers();
         renderJobsGrid();
         startUpwardSingleReviewTicker();
+        scheduleAutoLanguagePopup();
         if (window.location.hash === "#admin") {
             openAdminDashboard();
         }
