@@ -782,7 +782,7 @@
         <div class="jobs-container">
             <div class="page-banner">
                 <h1 id="heroHeadline">Available Jobs in UAE Today 🇦🇪</h1>
-                <p style="color: var(--muted);">Browse openings and apply online or fast-track via WhatsApp</p>
+                <p style="color: var(--muted);">Browse 60 active openings and apply online or fast-track via WhatsApp</p>
             </div>
 
             <!-- 2-Column Square Grid + Monetization Slot -->
@@ -875,7 +875,7 @@
             <div id="adminControls" style="display: none;">
                 <div class="admin-stats">
                     <div class="stat-box">
-                        <h3 id="statTotalJobs">30</h3>
+                        <h3 id="statTotalJobs">60</h3>
                         <p>Active Jobs</p>
                     </div>
                     <div class="stat-box">
@@ -908,7 +908,7 @@
 
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                         <strong>All Job Cards</strong>
-                        <button type="button" class="btn-sm btn-del" onclick="resetDefaultJobs()">Reset to Default 30</button>
+                        <button type="button" class="btn-sm btn-del" onclick="resetDefaultJobs()">Reset to Default 60</button>
                     </div>
                     <div id="adminJobsList"></div>
                 </div>
@@ -1108,7 +1108,37 @@
             "Packing helper needed in Dubai JAFZA warehouse, no experience needed, salary AED1700 + overtime",
             "PRO / Document controller needed in Dubai, UAE driving license, salary AED5000",
             "Female cleaner for salon in Dubai, salary AED1800 + commission",
-            "General laborer needed in Abu Dhabi construction, free visa and accommodation, salary AED1500"
+            "General laborer needed in Abu Dhabi construction, free visa and accommodation, salary AED1500",
+            "Loading / Unloading helper needed in Sharjah warehouse, Working time 7am to 7pm, salary AED2500 + accommodation",
+            "Supermarket helper needed in Ajman, packing and arranging goods, salary AED2200 + overtime",
+            "Car wash attendant needed in Dubai Al Quoz, salary AED2000 + accommodation + tips",
+            "Kitchen helper needed in Dubai restaurant, Working time 10am to 10pm, salary AED2300 + food",
+            "Gardener needed in Abu Dhabi private villa, salary AED2500 + accommodation",
+            "Farm worker needed in Al Ain farm, animal feeding and cleaning, salary AED2200 + accommodation",
+            "Laundry helper needed in Dubai laundry shop, Working time 9am to 9pm, salary AED2100",
+            "Construction helper needed in Dubai Silicon Oasis, salary AED2100 + accommodation + overtime",
+            "Dishwasher needed in Sharjah cafeteria, salary AED2000 + food and accommodation",
+            "Factory helper needed in Abu Dhabi Mussafah plastic factory, salary AED2200 + overtime",
+            "Mover / Relocation helper needed in Dubai moving company, salary AED2800 + tips",
+            "Road cleaning worker needed in Dubai municipality contract, salary AED2000 + accommodation",
+            "Store keeper helper needed in Jebel Ali warehouse, salary AED2800 + accommodation",
+            "Tea boy needed in Dubai office, Working time 8am to 6pm, salary AED2200",
+            "Marble polishing helper needed in Abu Dhabi, salary AED2600 + accommodation",
+            "Auto Mechanic needed in Sharjah industrial area, salary AED4500 + accommodation",
+            "Aluminum fabricator needed in Dubai workshop, salary AED4000 + overtime",
+            "CCTV Technician needed in Abu Dhabi security company, salary AED4500 + accommodation",
+            "Hairdresser / Barber needed in Dubai Marina salon, salary AED3500 + commission 20%",
+            "Forklift operator needed in Dubai warehouse, UAE license required, salary AED3800 + accommodation",
+            "Nurse assistant needed in Sharjah clinic, female, salary AED4800, 8am to 5pm",
+            "Tile mason needed in Dubai construction, salary AED3500 + accommodation",
+            "Document controller / Computer operator needed in Abu Dhabi, salary AED5500",
+            "Salesman needed for mobile shop in Dubai Deira, salary AED3500 + high commission",
+            "Gypsum carpenter needed in Dubai interior company, salary AED3600 + accommodation",
+            "Bike mechanic needed in Dubai motor workshop, salary AED4000",
+            "AutoCAD draughtsman needed in Sharjah contracting company, salary AED6000",
+            "Lifeguard needed in Abu Dhabi beach resort, certified, salary AED3500 + accommodation + food",
+            "Social media executive needed in Dubai, TikTok and Instagram handling, salary AED5500",
+            "HVAC Technician needed in Dubai facilities company, salary AED4800 + accommodation"
         ];
 
         let savedSettings = JSON.parse(localStorage.getItem("uaePortalSettings")) || {};
@@ -1552,7 +1582,7 @@
         }
 
         function resetDefaultJobs() {
-            if (confirm("Restore the original 30 UAE jobs?")) {
+            if (confirm("Restore all 60 default UAE jobs?")) {
                 uaeJobs = [...DEFAULT_JOBS];
                 localStorage.setItem("uaePortalJobs", JSON.stringify(uaeJobs));
                 renderJobsGrid();
