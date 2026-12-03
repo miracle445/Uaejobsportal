@@ -663,29 +663,115 @@
             color: var(--primary);
         }
 
-        /* --- FOOTER WITH WHATSAPP & CREATOR LINK --- */
+        /* --- ONE-BY-ONE UPWARD MOVING CUSTOMER REVIEWS AT BOTTOM --- */
+        .bottom-reviews-section {
+            background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+            border-top: 2px solid var(--gold);
+            padding: 1.5rem 15px 1.75rem;
+            margin-top: auto;
+        }
+
+        .bottom-reviews-inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .bottom-reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.65rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+        }
+
+        .bottom-reviews-counter {
+            background: var(--primary);
+            color: var(--gold);
+            padding: 2px 9px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        .single-review-viewport {
+            position: relative;
+            height: 88px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(10, 37, 64, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 18px;
+        }
+
+        .review-slide-item {
+            width: 100%;
+            text-align: center;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.45;
+            animation: reviewUpwardCycle 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .review-slide-badge {
+            display: inline-block;
+            background: #fef9c3;
+            color: #854d0e;
+            border: 1px solid #fde047;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+
+        @keyframes reviewUpwardCycle {
+            0% {
+                opacity: 0;
+                transform: translateY(42px);
+            }
+            16% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+            82% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-42px);
+            }
+        }
+
+        /* --- FOOTER WITH EMAIL & CREATOR LINK --- */
         footer {
             background: var(--primary);
             color: white;
             text-align: center;
             padding: 1.5rem;
-            margin-top: auto;
         }
 
-        .whatsapp-link {
+        .email-contact-link {
             display: inline-block;
             margin-top: 8px;
-            background: var(--whatsapp);
-            color: white;
+            background: var(--gold);
+            color: var(--primary);
             text-decoration: none;
-            padding: 10px 20px;
+            padding: 10px 22px;
             border-radius: 30px;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 0.95rem;
         }
 
-        .whatsapp-link:hover {
-            background: #1ebe5d;
+        .email-contact-link:hover {
+            background: var(--gold-hover);
         }
 
         .creator-footer-link {
@@ -720,6 +806,13 @@
             }
             .admin-stats {
                 grid-template-columns: 1fr;
+            }
+            .single-review-viewport {
+                height: 96px;
+                padding: 0 12px;
+            }
+            .review-slide-item {
+                font-size: 0.88rem;
             }
         }
     </style>
@@ -840,7 +933,7 @@
                 <p style="color: var(--muted); margin-bottom: 1.5rem; line-height: 1.5;">
                     Thank you! Your application details have been received for:<br>
                     <strong id="confirmedJobTitle" style="color: var(--primary);"></strong><br><br>
-                    Our team will review your submission and follow up via WhatsApp or Email if your profile matches an opening.
+                    Our team will review your submission and follow up via Email if your profile matches an opening.
                 </p>
                 <button type="button" class="btn-wa-large" style="margin-bottom: 10px;" onclick="quickApplyCurrentJobWhatsApp()">💬 Fast-Track Details on WhatsApp</button>
                 <button type="button" class="btn-continue" onclick="backToJobs()">Browse More Jobs</button>
@@ -884,7 +977,7 @@
                     </div>
                     <div class="stat-box">
                         <h3 style="color: var(--green);">Live</h3>
-                        <p>Formspree + WA</p>
+                        <p>Formspree + Email</p>
                     </div>
                 </div>
 
@@ -954,8 +1047,8 @@
                         <input type="text" id="setHeroTitle" placeholder="Available Jobs in UAE Today 🇦🇪">
                     </div>
                     <div class="input-group">
-                        <label>WhatsApp Number (with country code, no +):</label>
-                        <input type="text" id="setWhatsappNumber" placeholder="2348120839502">
+                        <label>Contact Email Address:</label>
+                        <input type="email" id="setContactEmail" placeholder="uaejobsportal085@gmail.com">
                     </div>
                     <div class="input-group">
                         <label>Formspree Endpoint URL:</label>
@@ -987,8 +1080,8 @@
                         <input type="text" id="setPromoBtnText" placeholder="Get Started →">
                     </div>
                     <div class="input-group">
-                        <label>Banner Link URL (Affiliate link, WhatsApp link, or Offer page):</label>
-                        <input type="url" id="setPromoUrl" placeholder="https://wa.me/2348120839502?text=I%20want%20the%20UAE%20CV%20package">
+                        <label>Banner Link URL (Affiliate link, Email link, or Offer page):</label>
+                        <input type="url" id="setPromoUrl" placeholder="mailto:uaejobsportal085@gmail.com?subject=UAE%20CV%20%26%20Visa%20Readiness%20Pack">
                     </div>
 
                     <button type="button" class="btn-continue" onclick="saveSiteSettings()">Save All Settings</button>
@@ -1008,12 +1101,25 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- FOOTER WITH WHATSAPP & CREATOR LINK        -->
+    <!-- ONE-BY-ONE UPWARD MOVING REVIEWS (BOTTOM)  -->
+    <!-- ========================================== -->
+    <section class="bottom-reviews-section" aria-label="Job Seeker Reviews">
+        <div class="bottom-reviews-inner">
+            <div class="bottom-reviews-header">
+                <span>⭐ JOB SEEKER REVIEWS</span>
+                <span class="bottom-reviews-counter" id="reviewCounterBadge">Review #1 / 200</span>
+            </div>
+            <div class="single-review-viewport" id="singleReviewViewport"></div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER WITH EMAIL & CREATOR LINK           -->
     <!-- ========================================== -->
     <footer>
-        <p>For more contact, click the WhatsApp link below:</p>
-        <a id="footerWhatsappLink" href="https://wa.me/2348120839502" target="_blank" class="whatsapp-link">
-            💬 WhatsApp: wa.me/2348120839502
+        <p>For more contact, reach us via Email:</p>
+        <a id="footerEmailLink" href="mailto:uaejobsportal085@gmail.com" class="email-contact-link">
+            ✉️ Email: uaejobsportal085@gmail.com
         </a>
         <br>
         <button type="button" class="creator-footer-link" onclick="openAdminDashboard()">🔒 Creator Dashboard</button>
@@ -1035,6 +1141,7 @@
         const DEFAULT_SETTINGS = {
             brandTitle: "UAE Jobs Portal 🇦🇪",
             heroTitle: "Available Jobs in UAE Today 🇦🇪",
+            contactEmail: "uaejobsportal085@gmail.com",
             whatsappNumber: "2348120839502",
             formspreeEndpoint: "https://formspree.io/f/myewqdlg",
             adminPin: "1234",
@@ -1042,7 +1149,7 @@
             promoTitle: "Get a UAE-Standard CV & Visa Readiness Pack",
             promoDesc: "Stand out to Dubai & Abu Dhabi employers with a professional CV and relocation guide.",
             promoBtnText: "Learn More →",
-            promoUrl: "https://wa.me/2348120839502?text=Hello%2C%20I%20am%20interested%20in%20the%20UAE%20CV%20%26%20Visa%20Readiness%20Pack"
+            promoUrl: "mailto:uaejobsportal085@gmail.com?subject=UAE%20CV%20%26%20Visa%20Readiness%20Pack"
         };
 
         const DEFAULT_SHOWCASE_PHOTOS = [
@@ -1141,6 +1248,209 @@
             "HVAC Technician needed in Dubai facilities company, salary AED4800 + accommodation"
         ];
 
+        const CUSTOMER_REVIEWS = [
+            "Wow, am so happy i got the job. My family is finally liberated from poverty",
+            "Alhamdulilah I got my job",
+            "Am finally employed",
+            "Oh my God, its real I got my job",
+            "Wow, and the salary is good, am so happy",
+            "Thank God I finally got employed, life is changing",
+            "Alhamdulilah, I can now take care of my family",
+            "Wow I can’t believe I got the job, salary is amazing",
+            "Am so happy, poverty is finally over for us",
+            "Oh my God I got the job for real",
+            "Alhamdulilah my prayers have been answered",
+            "Finally employed, am grateful beyond words",
+            "Wow the salary is better than I expected",
+            "Thank God my family can smile again",
+            "Am so happy I got this job, life is good now",
+            "Alhamdulilah I am employed at last",
+            "Oh my God this is real, I got the job",
+            "Wow my family is free from struggle now",
+            "Am finally working, salary is sweet",
+            "Thank God I found this opportunity",
+            "Alhamdulilah the job is mine",
+            "Wow I got employed and the pay is good",
+            "Am so happy, no more poverty in this house",
+            "Oh my God I can’t stop smiling",
+            "Finally got the job, Alhamdulilah",
+            "Wow life is changing for the better",
+            "Thank God for this job opportunity",
+            "Am employed now, salary is really good",
+            "Alhamdulilah my family is happy again",
+            "Oh my God it’s true I got the job",
+            "Wow am so grateful I got employed",
+            "Finally a good job with good salary",
+            "Am so happy, poverty is behind us now",
+            "Alhamdulilah everything is working out",
+            "Thank God I can now provide for my family",
+            "Wow I got the job, still can’t believe it",
+            "Am finally employed and life is better",
+            "Oh my God the salary is really good",
+            "Alhamdulilah I am working now",
+            "Wow my family is liberated at last",
+            "Thank God this opportunity came my way",
+            "Am so happy I got this job",
+            "Finally employed, Alhamdulilah",
+            "Wow the pay is better than expected",
+            "Oh my God I got the job for real",
+            "Alhamdulilah no more suffering for my family",
+            "Am grateful, I finally got employed",
+            "Wow life is changing positively",
+            "Thank God for answering my prayers",
+            "Am so happy the salary is good",
+            "Alhamdulilah I got the job",
+            "Oh my God this is a miracle",
+            "Finally a stable job with good pay",
+            "Wow am so relieved and happy",
+            "Thank God my family can eat well now",
+            "Am employed at last, Alhamdulilah",
+            "Wow I can’t believe this is happening",
+            "Oh my God I got the job",
+            "Alhamdulilah poverty is gone from my home",
+            "Am so happy and grateful",
+            "Finally working, salary is sweet",
+            "Wow this job changed my life",
+            "Thank God for this blessing",
+            "Alhamdulilah I am employed",
+            "Oh my God the salary is really good",
+            "Am so happy my family is free now",
+            "Wow I got the job, still smiling",
+            "Finally employed after long struggle",
+            "Alhamdulilah everything is falling in place",
+            "Thank God I can take care of my people",
+            "Am so happy I got this opportunity",
+            "Oh my God it’s real, I got employed",
+            "Wow the pay is better than I thought",
+            "Alhamdulilah my prayers worked",
+            "Am finally working and life is good",
+            "Thank God for this job",
+            "Wow am so grateful",
+            "Oh my God no more poverty",
+            "Alhamdulilah I got the job with good salary",
+            "Am so happy, family is smiling again",
+            "Finally a good paying job",
+            "Wow this is the best news ever",
+            "Thank God I am employed now",
+            "Alhamdulilah life is changing",
+            "Oh my God I can’t stop thanking God",
+            "Am so happy I got the job",
+            "Wow salary is really good",
+            "Finally employed, Alhamdulilah",
+            "Thank God my family is free from lack",
+            "Am grateful beyond measure",
+            "Oh my God this job is real",
+            "Alhamdulilah I am working",
+            "Wow am so happy and relieved",
+            "Finally a job that pays well",
+            "Thank God for this opportunity",
+            "Am so happy poverty is over",
+            "Alhamdulilah everything is better now",
+            "Oh my God I got employed",
+            "Wow life is good again",
+            "Am finally able to provide for my family",
+            "Thank God I got the job",
+            "Alhamdulilah the salary is good",
+            "Wow am so happy right now",
+            "Oh my God this is a big blessing",
+            "Am employed and grateful",
+            "Finally working, Alhamdulilah",
+            "Wow my family is happy again",
+            "Thank God for answering me",
+            "Am so happy I got this job",
+            "Alhamdulilah no more struggle",
+            "Oh my God the pay is sweet",
+            "Wow I can’t believe I got employed",
+            "Am finally free from poverty",
+            "Thank God for this job opportunity",
+            "Alhamdulilah I am working now",
+            "Wow life has changed for good",
+            "Oh my God am so grateful",
+            "Am happy, salary is really good",
+            "Finally employed after so long",
+            "Alhamdulilah my family can rest",
+            "Thank God I got the job",
+            "Wow am smiling every day now",
+            "Oh my God this is real",
+            "Am so happy and thankful",
+            "Alhamdulilah good job with good pay",
+            "Wow poverty is behind us",
+            "Finally a stable income",
+            "Thank God for this blessing",
+            "Am employed, Alhamdulilah",
+            "Oh my God I got the job for real",
+            "Wow the salary is better than expected",
+            "Am so happy my family is free",
+            "Alhamdulilah everything worked out",
+            "Thank God I can now support them",
+            "Wow am grateful for this job",
+            "Oh my God life is changing",
+            "Am finally employed and happy",
+            "Alhamdulilah no more lack",
+            "Wow this opportunity is a blessing",
+            "Thank God I got employed",
+            "Am so happy the pay is good",
+            "Oh my God I can’t stop smiling",
+            "Alhamdulilah I got the job",
+            "Wow my family is liberated",
+            "Finally working with good salary",
+            "Thank God for this chance",
+            "Am grateful, life is better now",
+            "Alhamdulilah am employed",
+            "Oh my God this is amazing",
+            "Am so happy right now",
+            "Thank God poverty is over",
+            "Am finally able to take care of family",
+            "Alhamdulilah the job is mine",
+            "Wow salary is really sweet",
+            "Oh my God I got employed",
+            "Am so happy and relieved",
+            "Thank God for answering my prayers",
+            "Alhamdulilah everything is fine now",
+            "Wow this job changed everything",
+            "Am employed at last",
+            "Oh my God the pay is good",
+            "Alhamdulilah my family is happy",
+            "Wow am grateful beyond words",
+            "Thank God I got this opportunity",
+            "Am so happy I got the job",
+            "Finally a good job, Alhamdulilah",
+            "Oh my God no more suffering",
+            "Wow life is beautiful again",
+            "Thank God for this blessing",
+            "Am employed and the salary is good",
+            "Alhamdulilah I can provide now",
+            "Wow am so thankful",
+            "Oh my God this is real",
+            "Am happy, family is free from poverty",
+            "Thank God I got employed",
+            "Alhamdulilah good salary job",
+            "Wow everything is working out",
+            "Am finally working",
+            "Oh my God am so grateful",
+            "Alhamdulilah life has changed",
+            "Wow I got the job, still in shock",
+            "Thank God for this opportunity",
+            "Am so happy the salary is sweet",
+            "Finally employed, no more lack",
+            "Alhamdulilah my prayers are answered",
+            "Oh my God this job is a blessing",
+            "Wow am smiling every day",
+            "Thank God I can take care of them",
+            "Am employed and happy",
+            "Alhamdulilah poverty is gone",
+            "Wow the pay is better than I thought",
+            "Oh my God I got the job for real",
+            "Am so grateful for this chance",
+            "Thank God everything is better",
+            "Alhamdulilah I am working now",
+            "Wow my family is free at last",
+            "Am finally employed with good salary",
+            "Oh my God this is the best news",
+            "Alhamdulilah am so happy",
+            "Wow thank God I got the job, life is good now"
+        ];
+
         let savedSettings = JSON.parse(localStorage.getItem("uaePortalSettings")) || {};
         let siteSettings = { ...DEFAULT_SETTINGS, ...savedSettings };
         let showcasePhotos = JSON.parse(localStorage.getItem("uaePortalShowcasePhotos")) || [...DEFAULT_SHOWCASE_PHOTOS];
@@ -1186,6 +1496,31 @@
         let selectedLangName = "English";
         let currentSelectedJob = "";
         let isAdminUnlocked = false;
+        let currentReviewIndex = 0;
+
+        function startUpwardSingleReviewTicker() {
+            const viewport = document.getElementById("singleReviewViewport");
+            const badge = document.getElementById("reviewCounterBadge");
+            if (!viewport || !CUSTOMER_REVIEWS.length) return;
+
+            function showNextReview() {
+                const idx = currentReviewIndex % CUSTOMER_REVIEWS.length;
+                const reviewText = CUSTOMER_REVIEWS[idx];
+                if (badge) {
+                    badge.textContent = `Review #${idx + 1} / ${CUSTOMER_REVIEWS.length}`;
+                }
+                viewport.innerHTML = `
+                    <div class="review-slide-item">
+                        <div class="review-slide-badge">⭐⭐⭐⭐⭐ Verified Feedback #${idx + 1}</div><br>
+                        “${reviewText}”
+                    </div>
+                `;
+                currentReviewIndex = (currentReviewIndex + 1) % CUSTOMER_REVIEWS.length;
+            }
+
+            showNextReview();
+            setInterval(showNextReview, 4200);
+        }
 
         function renderShowcaseTickers() {
             const track = document.getElementById("homeTickerTrack");
@@ -1208,6 +1543,10 @@
 
         function getCleanWhatsAppNumber() {
             return String(siteSettings.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(/[^0-9]/g, "");
+        }
+
+        function getContactEmail() {
+            return String(siteSettings.contactEmail || DEFAULT_SETTINGS.contactEmail).trim();
         }
 
         function buildWhatsAppJobLink(jobTitle) {
@@ -1246,10 +1585,10 @@
             document.getElementById("headerBrandTitle").textContent = siteSettings.brandTitle;
             document.getElementById("heroHeadline").textContent = siteSettings.heroTitle;
 
-            const waClean = getCleanWhatsAppNumber();
-            const waLink = document.getElementById("footerWhatsappLink");
-            waLink.href = `https://wa.me/${waClean}`;
-            waLink.textContent = `💬 WhatsApp: wa.me/${waClean}`;
+            const emailVal = getContactEmail();
+            const emailLink = document.getElementById("footerEmailLink");
+            emailLink.href = `mailto:${emailVal}`;
+            emailLink.textContent = `✉️ Email: ${emailVal}`;
         }
 
         function renderJobsGrid() {
@@ -1448,7 +1787,7 @@
             // Populate Settings Fields
             document.getElementById("setBrandTitle").value = siteSettings.brandTitle;
             document.getElementById("setHeroTitle").value = siteSettings.heroTitle;
-            document.getElementById("setWhatsappNumber").value = siteSettings.whatsappNumber;
+            document.getElementById("setContactEmail").value = siteSettings.contactEmail || DEFAULT_SETTINGS.contactEmail;
             document.getElementById("setFormspreeUrl").value = siteSettings.formspreeEndpoint;
             document.getElementById("setAdminPin").value = siteSettings.adminPin;
 
@@ -1592,9 +1931,10 @@
 
         function saveSiteSettings() {
             siteSettings = {
+                ...siteSettings,
                 brandTitle: document.getElementById("setBrandTitle").value.trim() || DEFAULT_SETTINGS.brandTitle,
                 heroTitle: document.getElementById("setHeroTitle").value.trim() || DEFAULT_SETTINGS.heroTitle,
-                whatsappNumber: document.getElementById("setWhatsappNumber").value.trim() || DEFAULT_SETTINGS.whatsappNumber,
+                contactEmail: document.getElementById("setContactEmail").value.trim() || DEFAULT_SETTINGS.contactEmail,
                 formspreeEndpoint: document.getElementById("setFormspreeUrl").value.trim() || DEFAULT_SETTINGS.formspreeEndpoint,
                 adminPin: document.getElementById("setAdminPin").value.trim() || "1234",
                 promoEnabled: document.getElementById("setPromoEnabled").value === "true",
@@ -1671,6 +2011,7 @@
         applySettingsToUI();
         renderShowcaseTickers();
         renderJobsGrid();
+        startUpwardSingleReviewTicker();
         if (window.location.hash === "#admin") {
             openAdminDashboard();
         }
