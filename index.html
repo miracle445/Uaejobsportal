@@ -9,16 +9,20 @@
     <meta name="google-site-verification" content="BYWxY99vE5Rq6HkKbiPgIGGdtJdx0e5WYhqazfjqynQ" />
     <style>
         :root {
-            --primary: #0a2540;
-            --gold: #d4af37;
-            --gold-hover: #b89528;
-            --bg: #f1f5f9;
+            --primary: #991b1b;
+            --primary-dark: #7f1d1d;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --hot: #ef4444;
+            --obsidian: #090d16;
+            --obsidian-2: #141b2d;
+            --bg: #fff5f5;
             --card-bg: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --green: #16a34a;
+            --text: #111827;
+            --muted: #4b5563;
+            --green: #15803d;
             --whatsapp: #25D366;
-            --danger: #dc2626;
+            --danger: #b91c1c;
         }
 
         * {
@@ -29,7 +33,7 @@
         }
 
         body {
-            background-color: var(--bg);
+            background: radial-gradient(circle at top, #ffe4e6 0%, var(--bg) 45%, #fef3c7 100%);
             color: var(--text);
             min-height: 100vh;
             display: flex;
@@ -44,38 +48,41 @@
         .live-showcase-wrap {
             width: 100%;
             overflow: hidden;
-            background: #07192c;
-            border-bottom: 2px solid var(--gold);
+            background: linear-gradient(90deg, var(--obsidian) 0%, #1f090d 50%, var(--obsidian) 100%);
+            border-bottom: 3px solid var(--accent);
             padding: 12px 0;
             position: relative;
+            box-shadow: 0 6px 20px rgba(153, 27, 27, 0.25);
         }
 
         .live-showcase-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(10, 37, 64, 0.9);
-            color: var(--gold);
-            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
+            color: #fef08a;
+            border: 1.5px solid var(--accent);
             font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 10px;
+            font-weight: 800;
+            padding: 4px 12px;
             border-radius: 20px;
             margin: 0 0 10px 15px;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4);
         }
 
         .pulse-dot {
             width: 8px;
             height: 8px;
-            background: #22c55e;
+            background: var(--accent);
             border-radius: 50%;
-            animation: pulseDot 1.5s infinite;
+            box-shadow: 0 0 8px var(--accent);
+            animation: pulseDot 1.2s infinite;
         }
 
         @keyframes pulseDot {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.3); }
+            50% { opacity: 0.35; transform: scale(1.4); }
         }
 
         .ticker-track {
@@ -101,9 +108,9 @@
             height: 145px;
             border-radius: 12px;
             overflow: hidden;
-            border: 1.5px solid rgba(212, 175, 55, 0.65);
+            border: 2px solid var(--accent);
             flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
         }
 
         .ticker-card img {
@@ -122,19 +129,23 @@
         .ticker-caption {
             position: absolute;
             inset: auto 0 0 0;
-            background: linear-gradient(transparent, rgba(10, 37, 64, 0.94));
+            background: linear-gradient(transparent, rgba(9, 13, 22, 0.96));
             color: white;
             padding: 20px 10px 8px;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 800;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .ticker-caption span {
-            color: var(--gold);
-            font-size: 0.72rem;
+            background: var(--hot);
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-weight: 800;
         }
 
         /* --- PUSH NOTIFICATION MODAL (COUNTRY & LANGUAGE) --- */
@@ -142,7 +153,8 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(9, 13, 22, 0.84);
+            backdrop-filter: blur(3px);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -151,11 +163,13 @@
 
         .push-card {
             background: white;
+            border: 3px solid var(--primary);
+            border-top: 6px solid var(--accent);
             border-radius: 16px;
             padding: 2rem;
             max-width: 450px;
             width: 100%;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            box-shadow: 0 25px 55px rgba(153, 27, 27, 0.45);
             animation: popIn 0.3s ease-out;
         }
 
@@ -174,23 +188,30 @@
 
         .push-card label {
             display: block;
-            font-weight: 600;
+            font-weight: 700;
             margin: 12px 0 6px;
             font-size: 0.95rem;
+            color: var(--obsidian);
         }
 
         .push-card select {
             width: 100%;
             padding: 10px;
             border-radius: 8px;
-            border: 1px solid #cbd5e1;
+            border: 2px solid #fca5a5;
             font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .push-card select:focus {
+            outline: none;
+            border-color: var(--primary);
         }
 
         .lang-scroll-box {
             max-height: 180px;
             overflow-y: auto;
-            border: 1px solid #cbd5e1;
+            border: 2px solid #fecaca;
             border-radius: 8px;
             margin-top: 6px;
         }
@@ -198,29 +219,34 @@
         .lang-option {
             padding: 10px 14px;
             cursor: pointer;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #fee2e2;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .lang-option:hover, .lang-option.active {
-            background-color: #eff6ff;
+            background: linear-gradient(90deg, #fef2f2 0%, #fef3c7 100%);
             color: var(--primary);
-            font-weight: 600;
+            font-weight: 800;
         }
 
         .btn-confirm-prefs {
             width: 100%;
             margin-top: 1.5rem;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
             color: white;
-            border: none;
+            border: 2px solid var(--accent);
             padding: 13px;
             border-radius: 8px;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 800;
             cursor: pointer;
+            box-shadow: 0 6px 16px rgba(153, 27, 27, 0.35);
+        }
+
+        .btn-confirm-prefs:hover {
+            filter: brightness(1.08);
         }
 
         /* --- HOME PAGE (JOBS GRID & MONETIZATION BANNER) --- */
@@ -230,7 +256,7 @@
         }
 
         header {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--obsidian) 0%, var(--primary-dark) 55%, var(--primary) 100%);
             color: white;
             padding: 1rem 5%;
             display: flex;
@@ -238,18 +264,28 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
+            border-bottom: 3px solid var(--accent);
         }
 
         header h2 span {
-            color: var(--gold);
+            color: var(--accent);
+            text-shadow: 0 1px 8px rgba(245, 158, 11, 0.45);
         }
 
         .lang-badge {
-            background: rgba(255,255,255,0.15);
-            padding: 6px 12px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: var(--obsidian);
+            font-weight: 800;
+            padding: 7px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
             cursor: pointer;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
+        }
+
+        .lang-badge:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
         }
 
         .jobs-container {
@@ -261,12 +297,21 @@
         .page-banner {
             text-align: center;
             margin-bottom: 1.75rem;
+            background: #ffffff;
+            border: 2px solid #fca5a5;
+            border-bottom: 4px solid var(--primary);
+            border-radius: 16px;
+            padding: 1.25rem 1rem;
+            box-shadow: 0 8px 20px rgba(153, 27, 27, 0.08);
         }
 
         .page-banner h1 {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 0.4rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.85rem;
+            font-weight: 900;
+            margin-bottom: 0.35rem;
         }
 
         /* 2-Column Square Grid */
@@ -278,36 +323,39 @@
 
         .job-square {
             background: var(--card-bg);
-            border: 2px solid #e2e8f0;
+            border: 2px solid #fecaca;
+            border-top: 4px solid var(--primary);
             border-radius: 14px;
             padding: 1.35rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: all 0.22s ease;
+            box-shadow: 0 5px 14px rgba(153, 27, 27, 0.07);
         }
 
         .job-square:hover {
-            border-color: var(--gold);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+            border-top-color: var(--hot);
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(153, 27, 27, 0.18);
         }
 
         .job-number {
-            background: var(--primary);
-            color: var(--gold);
-            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
+            color: #fef08a;
+            font-weight: 800;
             font-size: 0.82rem;
-            padding: 4px 10px;
+            padding: 4px 11px;
             border-radius: 6px;
             align-self: flex-start;
             margin-bottom: 10px;
+            letter-spacing: 0.3px;
         }
 
         .job-desc {
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text);
             line-height: 1.45;
             margin: auto 0 14px;
@@ -318,78 +366,90 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            border-top: 1px solid #f1f5f9;
+            border-top: 1.5px solid #fee2e2;
             padding-top: 10px;
         }
 
         .btn-card-apply {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
             color: white;
             border: none;
-            padding: 9px 12px;
+            padding: 10px 13px;
             border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.88rem;
+            font-weight: 800;
+            font-size: 0.9rem;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+        }
+
+        .btn-card-apply:hover {
+            filter: brightness(1.08);
         }
 
         .btn-card-share {
-            background: #f8fafc;
-            color: var(--primary);
-            border: 1px solid #cbd5e1;
+            background: #fffbeb;
+            color: var(--primary-dark);
+            border: 1.5px solid var(--accent);
             padding: 7px 12px;
             border-radius: 8px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.8rem;
             cursor: pointer;
             text-align: center;
         }
 
         .btn-card-share:hover {
-            background: #e2e8f0;
+            background: var(--accent);
+            color: var(--obsidian);
         }
 
         /* Monetization / Sponsor Banner spanning both columns */
         .promo-banner-slot {
             grid-column: 1 / -1;
-            background: linear-gradient(135deg, #0a2540 0%, #173d66 100%);
+            background: linear-gradient(135deg, var(--obsidian) 0%, var(--primary-dark) 55%, var(--primary) 100%);
             color: white;
-            border: 2px solid var(--gold);
+            border: 2.5px solid var(--accent);
             border-radius: 14px;
-            padding: 1.4rem 1.5rem;
+            padding: 1.45rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 14px;
-            box-shadow: 0 8px 20px rgba(10, 37, 64, 0.15);
+            box-shadow: 0 10px 24px rgba(153, 27, 27, 0.28);
         }
 
         .promo-tag {
-            background: rgba(212, 175, 55, 0.2);
-            color: var(--gold);
+            background: var(--hot);
+            color: #fef08a;
+            border: 1px solid var(--accent);
             font-size: 0.75rem;
-            font-weight: 700;
-            padding: 3px 8px;
+            font-weight: 800;
+            padding: 3px 9px;
             border-radius: 4px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             display: inline-block;
             margin-bottom: 6px;
         }
 
         .promo-cta-btn {
-            background: var(--gold);
-            color: var(--primary);
+            background: linear-gradient(135deg, var(--accent) 0%, #facc15 100%);
+            color: var(--obsidian);
             text-decoration: none;
-            padding: 11px 20px;
+            padding: 11px 22px;
             border-radius: 8px;
-            font-weight: 800;
+            font-weight: 900;
             font-size: 0.92rem;
             white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+        }
+
+        .promo-cta-btn:hover {
+            transform: scale(1.03);
         }
 
         /* --- PAGE 3: APPLICATION FORM & APPLICATION RECEIVED PAGE --- */
@@ -403,29 +463,34 @@
 
         .form-card {
             background: white;
+            border: 2px solid #fca5a5;
+            border-top: 5px solid var(--primary);
             padding: 2rem;
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            box-shadow: 0 14px 34px rgba(153, 27, 27, 0.14);
         }
 
         .back-link {
-            background: none;
-            border: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 6px 12px;
             color: var(--primary);
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             margin-bottom: 1rem;
             display: inline-block;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
         .selected-job-box {
-            background: #f8fafc;
-            border-left: 4px solid var(--gold);
+            background: linear-gradient(90deg, #fef2f2 0%, #fffbeb 100%);
+            border-left: 5px solid var(--hot);
             padding: 1rem;
             margin-bottom: 1.5rem;
             border-radius: 6px;
-            font-weight: 600;
+            font-weight: 700;
+            color: var(--obsidian);
         }
 
         .input-group {
@@ -434,34 +499,41 @@
 
         .input-group label {
             display: block;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 5px;
             font-size: 0.95rem;
+            color: var(--obsidian);
         }
 
         .input-group input, .input-group select, .input-group textarea {
             width: 100%;
             padding: 12px;
-            border: 1px solid #cbd5e1;
+            border: 2px solid #e5e7eb;
             border-radius: 8px;
             font-size: 1rem;
         }
 
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
         .btn-continue {
             width: 100%;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
             color: white;
-            border: none;
+            border: 2px solid var(--accent);
             padding: 14px;
             border-radius: 8px;
             font-size: 1.05rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             margin-top: 0.5rem;
+            box-shadow: 0 6px 16px rgba(153, 27, 27, 0.3);
         }
 
         .btn-continue:hover {
-            background: #163b61;
+            filter: brightness(1.08);
         }
 
         /* Application Received Screen */
@@ -479,7 +551,7 @@
         .received-title {
             color: var(--green);
             font-size: 1.8rem;
-            font-weight: 800;
+            font-weight: 900;
             margin-bottom: 1rem;
         }
 
@@ -494,9 +566,11 @@
 
         .admin-shell {
             background: white;
+            border: 2px solid var(--primary);
+            border-top: 6px solid var(--accent);
             border-radius: 16px;
             padding: 1.75rem;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+            box-shadow: 0 14px 36px rgba(153, 27, 27, 0.16);
         }
 
         .admin-topbar {
@@ -505,7 +579,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            border-bottom: 2px solid #f1f5f9;
+            border-bottom: 2px solid #fee2e2;
             padding-bottom: 1rem;
             margin-bottom: 1.5rem;
         }
@@ -518,8 +592,8 @@
         }
 
         .stat-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #fff5f5 0%, #fffbeb 100%);
+            border: 2px solid #fecaca;
             border-radius: 10px;
             padding: 1rem;
             text-align: center;
@@ -533,6 +607,7 @@
         .stat-box p {
             font-size: 0.85rem;
             color: var(--muted);
+            font-weight: 600;
         }
 
         .admin-tabs {
@@ -543,18 +618,19 @@
         }
 
         .admin-tab-btn {
-            background: #e2e8f0;
-            color: var(--text);
-            border: none;
+            background: #fee2e2;
+            color: var(--primary-dark);
+            border: 1px solid #fca5a5;
             padding: 10px 16px;
             border-radius: 8px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
         }
 
         .admin-tab-btn.active {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
             color: white;
+            border-color: var(--accent);
         }
 
         .admin-panel {
@@ -571,7 +647,7 @@
             align-items: center;
             gap: 10px;
             padding: 12px;
-            border: 1px solid #e2e8f0;
+            border: 1.5px solid #fecaca;
             border-radius: 10px;
             margin-bottom: 10px;
             background: #ffffff;
@@ -588,36 +664,38 @@
             padding: 6px 12px;
             border-radius: 6px;
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
         }
 
         .btn-edit {
-            background: #e0f2fe;
-            color: #0369a1;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid var(--accent);
         }
 
         .btn-del {
             background: #fee2e2;
             color: var(--danger);
+            border: 1px solid #fca5a5;
         }
 
         .btn-gold {
-            background: var(--gold);
-            color: var(--primary);
-            border: none;
+            background: linear-gradient(135deg, var(--accent) 0%, #facc15 100%);
+            color: var(--obsidian);
+            border: 1.5px solid var(--primary);
             padding: 12px 18px;
             border-radius: 8px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
         }
 
         .submission-card {
-            border: 1px solid #e2e8f0;
+            border: 1.5px solid #fecaca;
             border-radius: 10px;
             padding: 12px;
             margin-bottom: 10px;
-            background: #f8fafc;
+            background: #fff5f5;
             font-size: 0.92rem;
             line-height: 1.5;
         }
@@ -625,14 +703,14 @@
         .settings-divider {
             margin: 1.5rem 0 1rem;
             padding-top: 1.2rem;
-            border-top: 2px solid #f1f5f9;
+            border-top: 2px solid #fee2e2;
             color: var(--primary);
         }
 
         /* --- ONE-BY-ONE UPWARD MOVING CUSTOMER REVIEWS (BOTTOM) --- */
         .bottom-reviews-section {
-            background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
-            border-top: 2px solid var(--gold);
+            background: linear-gradient(180deg, #fecaca 0%, #fde68a 100%);
+            border-top: 3px solid var(--primary);
             padding: 1.5rem 15px 1.75rem;
             margin-top: auto;
         }
@@ -648,17 +726,18 @@
             align-items: center;
             margin-bottom: 0.65rem;
             font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: 0.3px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: 0.4px;
         }
 
         .bottom-reviews-counter {
-            background: var(--primary);
-            color: var(--gold);
-            padding: 2px 9px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--hot) 100%);
+            color: #fef08a;
+            padding: 3px 10px;
             border-radius: 12px;
             font-size: 0.75rem;
+            font-weight: 800;
         }
 
         .single-review-viewport {
@@ -666,9 +745,9 @@
             height: 88px;
             overflow: hidden;
             background: #ffffff;
-            border: 2px solid var(--gold);
+            border: 2.5px solid var(--primary);
             border-radius: 14px;
-            box-shadow: 0 8px 20px rgba(10, 37, 64, 0.1);
+            box-shadow: 0 10px 22px rgba(153, 27, 27, 0.18);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -679,7 +758,7 @@
             width: 100%;
             text-align: center;
             font-size: 0.98rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text);
             line-height: 1.45;
             animation: reviewUpwardCycle 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -687,12 +766,12 @@
 
         .review-slide-badge {
             display: inline-block;
-            background: #fef9c3;
-            color: #854d0e;
-            border: 1px solid #fde047;
+            background: #fef3c7;
+            color: var(--primary-dark);
+            border: 1.5px solid var(--accent);
             font-size: 0.72rem;
             font-weight: 800;
-            padding: 2px 8px;
+            padding: 2px 9px;
             border-radius: 999px;
             margin-bottom: 5px;
         }
@@ -718,33 +797,37 @@
 
         /* --- FOOTER WITH EMAIL & CREATOR LINK --- */
         footer {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--obsidian) 0%, var(--primary-dark) 60%, var(--primary) 100%);
             color: white;
             text-align: center;
-            padding: 1.5rem;
+            padding: 1.6rem;
+            border-top: 3px solid var(--accent);
         }
 
         .email-contact-link {
             display: inline-block;
             margin-top: 8px;
-            background: var(--gold);
-            color: var(--primary);
+            background: linear-gradient(135deg, var(--accent) 0%, #facc15 100%);
+            color: var(--obsidian);
             text-decoration: none;
-            padding: 10px 22px;
+            padding: 10px 24px;
             border-radius: 30px;
-            font-weight: 800;
+            font-weight: 900;
             font-size: 0.95rem;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
         }
 
         .email-contact-link:hover {
-            background: var(--gold-hover);
+            background: var(--accent-hover);
+            color: white;
         }
 
         .creator-footer-link {
             display: inline-block;
             margin-top: 12px;
-            color: rgba(255, 255, 255, 0.65);
+            color: #fde68a;
             font-size: 0.82rem;
+            font-weight: 600;
             background: none;
             border: none;
             cursor: pointer;
@@ -841,7 +924,7 @@
         <div class="jobs-container">
             <div class="page-banner">
                 <h1 id="heroHeadline">Available Jobs in UAE Today 🇦🇪</h1>
-                <p style="color: var(--muted);">Browse 60 active openings and apply online today</p>
+                <p style="color: var(--muted); font-weight: 600;">Browse 60 active openings and apply online today</p>
             </div>
 
             <!-- 2-Column Square Grid + Monetization Slot -->
@@ -955,10 +1038,10 @@
 
                 <!-- TAB 1: MANAGE JOBS -->
                 <div id="jobsTab" class="admin-panel active">
-                    <div style="background: #f8fafc; padding: 1rem; border-radius: 10px; margin-bottom: 1.25rem; border: 1px solid #e2e8f0;">
+                    <div style="background: #fff5f5; padding: 1rem; border-radius: 10px; margin-bottom: 1.25rem; border: 1.5px solid #fecaca;">
                         <label style="font-weight: 700; display: block; margin-bottom: 6px;">Add New Job Listing:</label>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <input type="text" id="newJobInput" placeholder="e.g. Hotel Receptionist needed in Dubai, salary AED3200 + accommodation" style="flex: 1; min-width: 220px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                            <input type="text" id="newJobInput" placeholder="e.g. Hotel Receptionist needed in Dubai, salary AED3200 + accommodation" style="flex: 1; min-width: 220px; padding: 10px; border: 1.5px solid #fca5a5; border-radius: 8px;">
                             <button type="button" class="btn-gold" onclick="addNewJob()">+ Add Job</button>
                         </div>
                     </div>
@@ -972,11 +1055,11 @@
 
                 <!-- TAB 2: MOVING SHOWCASE PHOTOS -->
                 <div id="photosTab" class="admin-panel">
-                    <div style="background: #f8fafc; padding: 1rem; border-radius: 10px; margin-bottom: 1.25rem; border: 1px solid #e2e8f0;">
+                    <div style="background: #fff5f5; padding: 1rem; border-radius: 10px; margin-bottom: 1.25rem; border: 1.5px solid #fecaca;">
                         <label style="font-weight: 700; display: block; margin-bottom: 6px;">Add Workplace Photo to Live Moving Ticker:</label>
                         <div style="display: flex; flex-direction: column; gap: 8px;">
-                            <input type="text" id="newPhotoUrl" placeholder="Image filename in GitHub (e.g. work7.jpg) or full https:// image URL" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
-                            <input type="text" id="newPhotoCaption" placeholder="Caption (e.g. Hotel Housekeeping - Dubai)" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                            <input type="text" id="newPhotoUrl" placeholder="Image filename in GitHub (e.g. work7.jpg) or full https:// image URL" style="padding: 10px; border: 1.5px solid #fca5a5; border-radius: 8px;">
+                            <input type="text" id="newPhotoCaption" placeholder="Caption (e.g. Hotel Housekeeping - Dubai)" style="padding: 10px; border: 1.5px solid #fca5a5; border-radius: 8px;">
                             <button type="button" class="btn-gold" onclick="addShowcasePhoto()">+ Add Photo to Live Ticker</button>
                         </div>
                     </div>
@@ -1058,7 +1141,7 @@
                         Changes made in this dashboard save immediately on this device. To make your updated jobs, showcase photos, monetization banner, or contact links visible to all visitors on GitHub Pages—or to hand a clean copy to a buyer—copy the generated HTML below and paste it into <code>index.html</code> on GitHub.
                     </p>
                     <button type="button" class="btn-gold" onclick="copyFullUpdatedHTML()">📋 Copy Updated index.html for GitHub</button>
-                    <p id="copyStatusMsg" style="color: var(--green); font-weight: 600; margin-top: 10px;"></p>
+                    <p id="copyStatusMsg" style="color: var(--green); font-weight: 700; margin-top: 10px;"></p>
                 </div>
             </div>
         </div>
@@ -1559,7 +1642,7 @@
                         <div style="flex: 1; min-width: 220px;">
                             <span class="promo-tag">Featured Resource</span>
                             <h3 style="font-size: 1.15rem; margin-bottom: 4px;">${siteSettings.promoTitle}</h3>
-                            <p style="font-size: 0.9rem; color: #e2e8f0;">${siteSettings.promoDesc}</p>
+                            <p style="font-size: 0.9rem; color: #fef3c7;">${siteSettings.promoDesc}</p>
                         </div>
                         <a href="${siteSettings.promoUrl}" target="_blank" class="promo-cta-btn">${siteSettings.promoBtnText}</a>
                     `;
